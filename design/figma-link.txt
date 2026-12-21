@@ -1,9 +1,3 @@
-Mã task: COMMON-05
-Dự án: BTL-03: MathViz THPT – Hệ thống hỗ trợ giảng dạy và học tập môn Toán THPT
-GitHub Repo: https://github.com/tuannhhna/BTL-03-MathViz-THPT
-Nhánh Git mục tiêu: docs/design-sitemap-flow
-Link PR / Commit: [Cập nhật sau khi tạo PR]
-
 Link Figma (FigJam Board):
 https://www.figma.com/board/XoFjMU37MPCEfN2Oxaa7t6
 
@@ -11,7 +5,7 @@ Tên file FigJam: BTL-03 MathViz THPT - COMMON-05 Sitemap & User Flow
 File Key: XoFjMU37MPCEfN2Oxaa7t6
 
 Danh mục sơ đồ trên board:
-1. COMMON-05 Sơ đồ điều hướng 4 vai trò (Sitemap)
+1. Sơ đồ điều hướng 4 vai trò (Sitemap)
    - Khách (Guest - SV1): index.html, topics.html, sample-library.html
    - Xác thực & Phân quyền: login.html, register.html, forgot-password.html, Kiểm tra vai trò, 403.html, 404.html
    - Học sinh (Student - SV1): lesson-view.html, quiz-taking.html, mock-exam.html, my-progress.html, formula-sheet.html
@@ -19,7 +13,7 @@ Danh mục sơ đồ trên board:
    - Quản trị viên (Admin - SV3): admin-dashboard.html, admin-users.html, admin-topics.html
    - Tiện ích dùng chung: profile.html, notifications.html, settings.html
 
-2. COMMON-05 Luồng nghiệp vụ End-to-End
+2. Luồng nghiệp vụ End-to-End
    - Giai đoạn 1 (Tạo bài & Ngân hàng đề): admin-topics -> lesson-editor, question-bank -> exam-manager
    - Giai đoạn 2 (Học trực quan): topics -> lesson-view -> đánh dấu đã học
    - Giai đoạn 3 (Luyện tập & Thi thử): chọn chế độ thi -> quiz-taking / mock-exam -> nộp bài / tự nộp hết giờ

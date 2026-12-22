@@ -1,86 +1,56 @@
-# Mockup Giao diện SV1 — BTL-03: MathViz THPT
+# [SV1-01] Wireframe & Mockup cho 10 màn hình của SV1
 
-## Thông tin Task
-- **Mã task:** `SV1-01`
-- **Người phụ trách:** SV1 - Quý Nguyên
-- **Nhánh Git:** `docs/sv1-mockups`
-- **Deadline:** 22/12/2026 (23:59)
-- **Phạm vi:** Thiết kế Desktop (`1440px`) + Mobile (`390px` — Responsive `< 768px`) + 3 trạng thái UI (`Loading` / `Empty` / `Error`) cho **10 màn hình** (3 trang Khách, 5 trang Học sinh, 2 trang dùng chung).
+| Thuộc tính | Chi tiết |
+|---|---|
+| **Mã task** | `SV1-01` |
+| **Người phụ trách** | `SV1 - Quý Nguyên` |
+| **Nhánh Git** | `docs/sv1-mockups` |
+| **Deadline** | `22/12/2026 (23:59)` |
+| **Figma File (Live)** | https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu |
+| **Tệp liên kết Figma** | [`figma-design.txt`](./figma-design.txt) |
+| **Board HTML tương tác** | [`index.html`](./index.html) |
 
-## Liên kết Figma
-- **File Figma Design (SV1-01 Mockups — 10 Màn hình):** [BTL-03 MathViz THPT - SV1-01 Mockups (10 Màn hình)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu)
-- **Board FigJam (COMMON-05 Sitemap & User Flow):** [BTL-03 MathViz THPT - COMMON-05 Sitemap & User Flow](https://www.figma.com/board/XoFjMU37MPCEfN2Oxaa7t6)
+## 1. Cấu trúc tệp Figma (3 trang chuẩn)
+1. **`01 - Design System & Dùng chung (login, register)`** (`node-id=0-1`): Local Variable Collection `MathViz Tokens` (27 tokens), Typography Scale (`Be Vietnam Pro`), 7 Master Components (`Header/Guest`, `Header/Student`, `Header/Mobile`, `Footer`, `State/Loading`, `State/Empty`, `State/Error`), Design System Overview và Hi-Fi Desktop (`1440px`) + Mobile (`390px`/`375px`) + UI States (`Loading / Validation / Error`) cho `login.html`, `register.html`.
+2. **`02 - Khách (index, topics, sample-library)`** (`node-id=2-2`): Hi-Fi Desktop (`1440px`) + Mobile (`390px`/`375px`) + UI States (`Loading / Empty / Error`) cho `index.html`, `topics.html`, `sample-library.html`.
+3. **`03 - Học sinh (lesson, quiz, mock-exam, progress, formula)`** (`node-id=2-3`): Hi-Fi Desktop (`1440px`) + Mobile (`390px`/`375px`) + UI States (`Loading / Empty / Error`) cho `lesson-view.html`, `quiz-taking.html`, `mock-exam.html`, `my-progress.html`, `formula-sheet.html` (bao phủ đủ 4 điểm nhấn Mục 11).
 
----
+> **Lưu ý nhỏ về Figma Starter Plan:** Tài khoản Starter giới hạn 3 trang/file và 1 mode biến/collection, nên biến màu trong Figma được tạo ở mode `Light`, còn bảng HTML tương tác [`index.html`](./index.html) hỗ trợ đầy đủ cả **Light Mode** và **Dark Mode (`#0B0F19` / `#111827`)** đồng bộ theo `css/tokens.css`.
 
-## Mini Design System (đồng bộ `css/tokens.css` & `COMMON-06`)
+## 2. Design System Tokens (đồng bộ `css/tokens.css`)
+| Token | Light Mode (Mặc định) | Dark Mode | Công dụng |
+|---|---|---|---|
+| `--bg` | `#F8FAFC` | `#0B0F19` | Nền trang chính |
+| `--surface` | `#FFFFFF` | `#111827` | Nền card / sidebar / modal |
+| `--surface-muted` | `#F1F5F9` | `#1E293B` | Nền phụ / skeleton / table head |
+| `--border` | `#E2E8F0` | `rgba(148,163,184,0.20)` | Đường viền mảnh |
+| `--text` | `#0F172A` | `#F8FAFC` | Chữ chính |
+| `--text-muted` | `#475569` | `#94A3B8` | Nhãn phụ / metadata |
+| `--primary` | `#4F46E5` | `#6366F1` | Nhấn chính (Indigo) |
+| `--secondary` | `#7C3AED` | `#8B5CF6` | Nhấn phụ (Violet) |
+| `--success` | `#10B981` | `#10B981` | Đúng / Hoạt động (Emerald) |
+| `--warning` | `#F59E0B` | `#F59E0B` | Chờ duyệt / Cảnh báo (Amber) |
+| `--danger` | `#EF4444` | `#F87171` | Lỗi / Vô hiệu hóa (Rose) |
 
-Vì chưa có tệp `COMMON-06` / `css/tokens.css` trên nhánh chính khi thực hiện task, bộ mockup đã thiết lập nền tảng **Mini Design System (`MathViz Tokens`)** ở Page 1 để giữ nhất quán 100% và sẵn sàng ánh xạ 1-1 sang CSS variables khi SV3 hoàn tất `COMMON-06`:
+## 3. Bảng kiểm kê 10 màn hình SV1 (Desktop + Mobile + States)
+| # | Màn hình | Phân hệ | Desktop (`1440px`) | Mobile (`375px`) | Trạng thái UI đã thiết kế | Trang thực thi |
+|---|---|---|---|---|---|---|
+| 01 | `index.html` | Khách (`R`) | Header + Hero + Đồ thị demo + 3 khối + 4 điểm nhấn | Hero dọc + mini đồ thị + thẻ khối | Loading, Empty, Error, Dark Mode | `../../../index.html` |
+| 02 | `topics.html` | Khách (`R/C`) | Filter bar + Lưới 3×2 + Form đăng ký quan tâm | Search + chip lọc + card 1 cột | Loading, Empty, Error, Validation | `../../../topics.html` |
+| 03 | `sample-library.html` | Khách (`R`) | Lưới đề/đồ thị mẫu + Tooltip ký hiệu + Modal xem nhanh | Chip lọc + card đồ thị + nút xem nhanh | Loading, Empty, Error, Modal | `../../../sample-library.html` |
+| 04 | `lesson-view.html` | Học sinh (`R/U` • Điểm nhấn #1, #2, #4) | Sidebar mục lục + Canvas đồ thị/BBT + Hình 3D + Dạng/mẹo/bẫy | Thanh mục lục thu gọn + đồ thị + BBT + 3D | Loading, Empty, Error, Dark Mode | `../../../lesson-view.html` |
+| 05 | `quiz-taking.html` | Học sinh (`R/C` • Điểm nhấn #3) | Timer + Câu hỏi + Bảng câu 1–20 + Chấm tức thì | Sticky timer + câu hỏi + nút bảng câu | Loading, Empty, Error, Review câu sai | `../../../quiz-taking.html` |
+| 06 | `mock-exam.html` | Học sinh (`R/C`) | Header tối 90 phút + Phiếu trả lời 50 câu + Phân tích điểm | Sticky timer tối + câu hỏi + phiếu trả lời | Loading, Empty, Error (Lưu nháp LocalStorage), Locked | `../../../mock-exam.html` |
+| 07 | `my-progress.html` | Học sinh (`R`) | 4 KPI + Biểu đồ điểm + Tỉ lệ đúng `correctByDang` + Bảng lịch sử | KPI 2×2 + cảnh báo dạng yếu + card list | Loading, Empty, Error, Dark Mode | `../../../my-progress.html` |
+| 08 | `formula-sheet.html` | Học sinh (`R`) | Search + Tabs lọc + Lưới 3×2 công thức + In nhanh | Search + chip lọc + card 1 cột | Loading, Empty, Error, Bookmarked | `../../../formula-sheet.html` |
+| 09 | `login.html` | Dùng chung (`R`) | Split brand panel + Form đăng nhập + 3 tài khoản demo | Stack 1 cột + nút demo nhanh | Loading, Validation, Error, Dark Mode | `../../../login.html` |
+| 10 | `register.html` | Dùng chung (`C`) | Promo + Form đăng ký + Thanh độ mạnh mật khẩu + Chọn vai trò | Stack 1 cột + chọn vai trò | Loading, Validation, Error, Dark Mode | `../../../register.html` |
 
-- **Font chữ chuẩn tiếng Việt:** `Be Vietnam Pro` (`Regular`, `Medium`, `SemiBold`, `Bold`)
-- **Bộ biến `MathViz Tokens` (27 tokens, mode `Light`):**
-  - **Màu thương hiệu:** `--color-primary: #2563EB`, `--color-primary-soft: #EFF6FF`, `--color-accent: #4F46E5`, `--color-teal: #0D9488`
-  - **Màu nền & viền:** `--color-bg-page: #F8FAFC`, `--color-bg-surface: #FFFFFF`, `--color-bg-subtle: #F1F5F9`, `--color-border: #E2E8F0`
-  - **Màu chữ:** `--color-text-primary: #0F172A`, `--color-text-secondary: #475569`, `--color-text-muted: #64748B`, `--color-text-inverse: #FFFFFF`
-  - **Màu trạng thái:** Success (`#16A34A` / `#DCFCE7`), Warning (`#D97706` / `#FEF3C7`), Danger (`#DC2626` / `#FEE2E2`)
-  - **Khoảng cách & bo góc:** Spacing `4 / 8 / 16 / 24 / 32px`, Radius `6 / 10 / 16 / 999px`
-- **7 Component tái sử dụng:** `Header / Guest Desktop`, `Header / Student Desktop`, `Header / Mobile`, `Footer / Desktop`, `State / Loading Skeleton`, `State / Empty View`, `State / Error Banner`.
-
----
-
-## Bảng kiểm kê 10 màn hình SV1
-
-| STT | Tệp giao diện | Nhóm vai trò | CRUD | Desktop 1440px | Mobile 390px | 3 Trạng thái UI | Link trực tiếp Figma |
-|---|---|---|---|:-:|:-:|:-:|---|
-| 00 | Mini Design System | Nền tảng | — | — | — | — | [Xem frame (`2-129`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=2-129) |
-| 01 | `pages/index.html` | Khách | `R` | ✓ | ✓ | Loading / Empty / Error | [Xem frame (`4-62`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=4-62) |
-| 02 | `pages/topics.html` | Khách | `R / C` | ✓ | ✓ | Loading / Empty / Error | [Xem frame (`4-252`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=4-252) |
-| 03 | `pages/sample-library.html` | Khách | `R` | ✓ | ✓ | Loading / Empty / Error | [Xem frame (`4-502`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=4-502) |
-| 04 | `pages/lesson-view.html` | Học sinh *(Điểm nhấn #1, #2, #4)* | `R / U` | ✓ | ✓ | Loading / Empty / Error | [Xem frame (`5-62`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=5-62) |
-| 05 | `pages/quiz-taking.html` | Học sinh *(Điểm nhấn #3)* | `R / C` | ✓ | ✓ | Loading / Empty / Error | [Xem frame (`5-291`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=5-291) |
-| 06 | `pages/mock-exam.html` | Học sinh | `R / C` | ✓ | ✓ | Loading / Empty / Error | [Xem frame (`6-119`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=6-119) |
-| 07 | `pages/my-progress.html` | Học sinh | `R` | ✓ | ✓ | Loading / Empty / Error | [Xem frame (`6-347`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=6-347) |
-| 08 | `pages/formula-sheet.html` | Học sinh | `R` | ✓ | ✓ | Loading / Empty / Error | [Xem frame (`6-578`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=6-578) |
-| 09 | `pages/login.html` | Dùng chung | `R` | ✓ | ✓ | Loading / Validation / Error | [Xem frame (`3-36`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=3-36) |
-| 10 | `pages/register.html` | Dùng chung | `C` | ✓ | ✓ | Loading / Validation / Error | [Xem frame (`3-186`)](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=3-186) |
-
----
-
-## Xem trước giao diện (PNG xuất từ Figma)
-
-### 00. Mini Design System Overview
-![Mini Design System](./00-design-system.png)
-
-### 01. Trang chủ giới thiệu (`pages/index.html` — Khách)
-![index.html](./01-index.png)
-
-### 02. Danh sách chuyên đề (`pages/topics.html` — Khách)
-![topics.html](./02-topics.png)
-
-### 03. Thư viện đề mẫu (`pages/sample-library.html` — Khách)
-![sample-library.html](./03-sample-library.png)
-
-### 04. Học bài tương tác: Đồ thị động & Hình 3D (`pages/lesson-view.html` — Học sinh)
-![lesson-view.html](./04-lesson-view.png)
-
-### 05. Làm đề luyện đếm giờ & Chấm tức thì (`pages/quiz-taking.html` — Học sinh)
-![quiz-taking.html](./05-quiz-taking.png)
-
-### 06. Thi thử THPT QG (`pages/mock-exam.html` — Học sinh)
-![mock-exam.html](./06-mock-exam.png)
-
-### 07. Bảng điểm & Tiến độ của tôi (`pages/my-progress.html` — Học sinh)
-![my-progress.html](./07-my-progress.png)
-
-### 08. Bảng công thức Toán THPT (`pages/formula-sheet.html` — Học sinh)
-![formula-sheet.html](./08-formula-sheet.png)
-
-### 09. Đăng nhập (`pages/login.html` — Dùng chung)
-- Thiết kế hoàn chỉnh Desktop (`1440px`), Mobile (`390px`) và 3 trạng thái (`Loading` / `Validation` / `Error`) trên Page 1 của Figma:
-  [Mở trực tiếp frame `09 - login.html` trên Figma](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=3-36)
-  *(Chưa tự động xuất PNG do giới hạn lượt gọi MCP trên gói Figma Starter; có thể xuất trực tiếp từ Figma khi cần).*
-
-### 10. Đăng ký tài khoản (`pages/register.html` — Dùng chung)
-- Thiết kế hoàn chỉnh Desktop (`1440px`), Mobile (`390px`) và 3 trạng thái (`Loading` / `Validation` / `Error`) trên Page 1 của Figma:
-  [Mở trực tiếp frame `10 - register.html` trên Figma](https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu?node-id=3-186)
-  *(Chưa tự động xuất PNG do giới hạn lượt gọi MCP trên gói Figma Starter; có thể xuất trực tiếp từ Figma khi cần).*
+## 4. Lệnh Git để tạo nhánh & PR (khi thư mục được gắn Git repo)
+```bash
+git checkout -b docs/sv1-mockups
+git add design/figma-link.txt design/mockups/sv1
+git commit -m "docs: thêm wireframe và mockup 10 màn hình SV1 (SV1-01)"
+git push -u origin docs/sv1-mockups
+```
+*(Ghi chú: Thư mục làm việc hiện chưa khởi tạo `.git` nên nhóm có thể commit qua GitHub Web hoặc chạy lệnh trên trong kho Git chính của nhóm.)*

@@ -1,0 +1,54 @@
+================================================================================
+[SV3-01] MathViz THPT — Wireframe & Mockup (8 Màn Hình SV3)
+================================================================================
+
+Mã task          : SV3-01
+Đề tài           : BTL-03 — MathViz THPT (Học phần CSE122)
+Người phụ trách  : SV3 - Thế Dương (Nhóm trưởng)
+Tệp / Thư mục    : design/mockups/sv3/
+Nhánh Git        : docs/sv3-mockups
+Deadline         : 22/12/2026 (23:59)
+File Figma       : https://www.figma.com/design/XuiD998YWtC1abaQIGQAG7/-SV3-01--MathViz-THPT-%E2%80%94-Wireframe---Mockup--8-M%C3%A0n-H%C3%ACnh-SV3-?node-id=0-1&p=f&t=UH2mbZvs4eWbksMY-0
+
+--------------------------------------------------------------------------------
+DANH SÁCH LINK TRỰC TIẾP TỚI CẢ 3 PAGE FIGMA
+--------------------------------------------------------------------------------
+
+1. Page 1 — 00 — Design System & Wireframes (node-id=0-1)
+   Nội dung: Variable collection "MathViz Tokens" (16 biến màu), bảng màu
+             Light/Dark/Semantic, Typography Scale (Plus Jakarta Sans,
+             Be Vietnam Pro, JetBrains Mono), 10 Master Components
+             (Button/*, Badge/*, Input/*) và lưới 4x2 Low-Fi Wireframe
+             cho cả 8 màn hình (Desktop + Mobile).
+   Link    : https://www.figma.com/design/XuiD998YWtC1abaQIGQAG7/-SV3-01--MathViz-THPT-%E2%80%94-Wireframe---Mockup--8-M%C3%A0n-H%C3%ACnh-SV3-?node-id=0-1&p=f
+
+2. Page 2 — 01 — Admin Screens (3) (node-id=2-4)
+   Nội dung: Mockup Hi-Fi Desktop (1440px) + Mobile (375px) + Trạng thái UI
+             (Modal, Validation, Confirm, Loading, Empty, Error, Dark Mode)
+             cho 3 màn hình Admin:
+             - admin-users.html      (Quản lý tài khoản)
+             - admin-topics.html     (Quản lý chuyên đề)
+             - admin-dashboard.html  (Bảng điều khiển Admin)
+   Link    : https://www.figma.com/design/XuiD998YWtC1abaQIGQAG7/-SV3-01--MathViz-THPT-%E2%80%94-Wireframe---Mockup--8-M%C3%A0n-H%C3%ACnh-SV3-?node-id=2-4&p=f
+
+3. Page 3 — 02 — Shared Screens (5) (node-id=2-5)
+   Nội dung: Mockup Hi-Fi Desktop (1440px) + Mobile (375px) + Trạng thái UI
+             (OTP 3 bước, Lỗi OTP, Toast, Biến thể GV/Admin, Dark Mode)
+             cho 5 màn hình dùng chung:
+             - forgot-password.html  (Quên mật khẩu)
+             - profile.html          (Hồ sơ cá nhân)
+             - settings.html         (Cài đặt hệ thống)
+             - 403.html              (Không có quyền truy cập — RBAC)
+             - 404.html              (Không tìm thấy trang)
+   Link    : https://www.figma.com/design/XuiD998YWtC1abaQIGQAG7/-SV3-01--MathViz-THPT-%E2%80%94-Wireframe---Mockup--8-M%C3%A0n-H%C3%ACnh-SV3-?node-id=2-5&p=f
+
+--------------------------------------------------------------------------------
+DESIGN SYSTEM & TÀI LIỆU KÈM THEO
+--------------------------------------------------------------------------------
+
+- Light Mode (mặc định) : #F8FAFC (bg) | #FFFFFF (surface) | #0F172A (text) | #E2E8F0 (border)
+- Dark Mode             : #0B0F19 (bg) | #111827 (surface) | #F8FAFC (text)
+- Màu nhấn              : Indigo #4F46E5 | Violet #7C3AED | Emerald #10B981 | Amber #F59E0B | Rose #EF4444
+- Font                  : Be Vietnam Pro | Plus Jakarta Sans | JetBrains Mono | KaTeX
+- Board HTML tương tác  : design/mockups/sv3/index.html
+- Tài liệu mô tả task   : design/mockups/sv3/README.md

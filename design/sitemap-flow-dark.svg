@@ -1,0 +1,337 @@
+<svg width="1720" height="1280" viewBox="0 0 1720 1280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowPrimaryD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366F1"/>
+    </marker>
+    <marker id="arrowSuccessD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrowWarningD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowVioletD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrowDangerD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F87171"/>
+    </marker>
+    <marker id="arrowSkyD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background (Dark Mode: bg #0B0F19) -->
+  <rect width="1720" height="1280" fill="#0B0F19"/>
+  <rect x="16" y="16" width="1688" height="1248" rx="20" fill="#0B0F19" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Top Banner Header -->
+  <rect x="40" y="36" width="1640" height="72" rx="14" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="58" y="54" width="36" height="36" rx="10" fill="#6366F1"/>
+  <path d="M 68 63 H 84 L 76 72 L 84 81 H 68" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="108" y="68" fill="#F8FAFC" font-family="Be Vietnam Pro, Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800">MathViz THPT — Sơ đồ điều hướng 4 vai trò &amp; Luồng nghiệp vụ End-to-End</text>
+  <text x="108" y="90" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="500">Task: COMMON-05  •  Nhánh: docs/design-sitemap-flow  •  Nguồn: js/auth.js, js/pages/*, css/tokens.css</text>
+  <rect x="1488" y="54" width="170" height="36" rx="18" fill="#1E1B4B" stroke="#6366F1" stroke-width="1.2"/>
+  <text x="1573" y="77" text-anchor="middle" fill="#C7D2FE" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">DARK MODE • #0B0F19</text>
+
+  <!-- ==================== SECTION 1: SITEMAP & RBAC ==================== -->
+  <rect x="40" y="128" width="1640" height="532" rx="16" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="64" y="148" width="8" height="24" rx="4" fill="#6366F1"/>
+  <text x="82" y="166" fill="#F8FAFC" font-family="Plus Jakarta Sans, Be Vietnam Pro, sans-serif" font-size="17" font-weight="800">1. Sơ đồ điều hướng 4 vai trò &amp; Phân quyền RBAC (theo js/auth.js)</text>
+  <text x="82" y="186" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="12">Phân quyền chặt chẽ bằng enforcePageAccess() — Không có nút chuyển vai trò nhanh; sai quyền tự động chuyển hướng 403.html</text>
+
+  <!-- Column 1: Entry + Khách (Public) -->
+  <rect x="64" y="212" width="320" height="44" rx="10" fill="#1E1B4B" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="224" y="239" text-anchor="middle" fill="#C7D2FE" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">Truy cập MathViz THPT (Entry)</text>
+
+  <rect x="64" y="282" width="320" height="256" rx="12" fill="#2A1C0A" stroke="#92400E" stroke-width="1.5"/>
+  <rect x="64" y="282" width="320" height="36" rx="12" fill="#451A03"/>
+  <text x="80" y="305" fill="#FDE68A" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">Vai trò 1: Khách (Public — allow)</text>
+
+  <rect x="80" y="330" width="288" height="48" rx="9" fill="#1E293B" stroke="#334155"/>
+  <text x="94" y="352" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700">Trang chủ giới thiệu</text>
+  <text x="94" y="369" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">index.html  •  pages/index.html</text>
+
+  <rect x="80" y="388" width="288" height="48" rx="9" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="94" y="410" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700">Danh sách chuyên đề</text>
+  <text x="94" y="427" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">pages/topics.html (Lọc khối/phân môn)</text>
+
+  <rect x="80" y="446" width="288" height="48" rx="9" fill="#1E293B" stroke="#334155"/>
+  <text x="94" y="468" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700">Thư viện mô hình 3D &amp; Đề mẫu</text>
+  <text x="94" y="485" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">pages/sample-library.html</text>
+
+  <text x="80" y="520" fill="#FCD34D" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600">Mở công khai, không cần đăng nhập</text>
+
+  <!-- 404 Box under Khách -->
+  <rect x="64" y="564" width="320" height="68" rx="12" fill="#2A0F14" stroke="#991B1B" stroke-width="1.5"/>
+  <text x="80" y="591" fill="#FECACA" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">404 — Không tìm thấy trang</text>
+  <text x="80" y="611" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="11">pages/404.html  (lim x→404 page(x) = ∅)</text>
+
+  <!-- Arrow Entry -> Khách & Entry -> 404 -->
+  <path d="M 224 256 V 280" stroke="#6366F1" stroke-width="2" marker-end="url(#arrowPrimaryD)"/>
+  <path d="M 64 234 H 48 V 598 H 62" stroke="#F87171" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowDangerD)"/>
+  <text x="53" y="416" fill="#FCA5A5" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700" transform="rotate(-90 53 416)">Sai URL</text>
+
+  <!-- Column 2: Xác thực & RBAC Guard -->
+  <rect x="466" y="212" width="376" height="420" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <rect x="466" y="212" width="376" height="38" rx="12" fill="#1E293B"/>
+  <text x="484" y="236" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">Xác thực &amp; RBAC Guard (js/auth.js)</text>
+
+  <rect x="486" y="266" width="336" height="52" rx="9" fill="#1E293B" stroke="#6366F1" stroke-width="1.6"/>
+  <text x="502" y="289" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700">Đăng nhập (login.html)</text>
+  <text x="502" y="307" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">Hỗ trợ ?redirect=... sau khi xác thực</text>
+
+  <rect x="486" y="328" width="162" height="52" rx="9" fill="#1E293B" stroke="#334155"/>
+  <text x="500" y="351" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Đăng ký</text>
+  <text x="500" y="368" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">register.html</text>
+
+  <rect x="660" y="328" width="162" height="52" rx="9" fill="#1E293B" stroke="#334155"/>
+  <text x="674" y="351" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Quên mật khẩu</text>
+  <text x="674" y="368" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">forgot-password.html</text>
+
+  <!-- Status guard note -->
+  <rect x="486" y="392" width="336" height="54" rx="9" fill="#451A03" stroke="#B45309"/>
+  <text x="502" y="414" fill="#FDE68A" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Kiểm tra trạng thái tài khoản (auth.login):</text>
+  <text x="502" y="432" fill="#FCD34D" font-family="JetBrains Mono, monospace" font-size="11">pending • disabled • rejected → Chặn vào hệ thống</text>
+
+  <!-- RBAC Decision Box -->
+  <rect x="486" y="460" width="336" height="72" rx="10" fill="#1E1B4B" stroke="#6366F1" stroke-width="2"/>
+  <text x="654" y="486" text-anchor="middle" fill="#C7D2FE" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">enforcePageAccess(pageName)</text>
+  <text x="654" y="505" text-anchor="middle" fill="#E2E8F0" font-family="Be Vietnam Pro, sans-serif" font-size="11">Chưa đăng nhập → redirect login.html</text>
+  <text x="654" y="521" text-anchor="middle" fill="#E2E8F0" font-family="Be Vietnam Pro, sans-serif" font-size="11">Hợp lệ → Điều hướng theo vai trò active</text>
+
+  <!-- 403 Box -->
+  <rect x="486" y="548" width="336" height="66" rx="10" fill="#2A0F14" stroke="#991B1B" stroke-width="1.5"/>
+  <text x="502" y="574" fill="#FECACA" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">403 — Không có quyền truy cập (RBAC)</text>
+  <text x="502" y="594" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="11">pages/403.html?from=/... (Sai vai trò)</text>
+
+  <!-- Connectors Khách -> Auth -> 403 -->
+  <path d="M 384 354 H 424 V 292 H 484" stroke="#6366F1" stroke-width="2" marker-end="url(#arrowPrimaryD)"/>
+  <text x="392" y="346" fill="#C7D2FE" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700">Đăng nhập</text>
+  <path d="M 384 412 H 424 V 354 H 484" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrowWarningD)"/>
+  <text x="388" y="405" fill="#FCD34D" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700">Đăng ký</text>
+  <path d="M 654 380 V 390" stroke="#64748B" stroke-width="1.5"/>
+  <path d="M 654 446 V 458" stroke="#6366F1" stroke-width="2" marker-end="url(#arrowPrimaryD)"/>
+  <path d="M 654 532 V 546" stroke="#F87171" stroke-width="2" marker-end="url(#arrowDangerD)"/>
+  <text x="664" y="544" fill="#FCA5A5" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700">forbidden</text>
+
+  <!-- Column 3: 4 Authenticated Role Groups -->
+  <!-- Role 2: Học sinh (student) -->
+  <rect x="936" y="212" width="716" height="104" rx="12" fill="#171B36" stroke="#4F46E5" stroke-width="1.5"/>
+  <rect x="954" y="226" width="184" height="26" rx="13" fill="#6366F1"/>
+  <text x="1046" y="243" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="800">Vai trò 2: Học sinh (student)</text>
+  <text x="1152" y="243" fill="#C7D2FE" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Trang chủ mặc định: my-progress.html  •  Admin cũng truy cập được</text>
+
+  <rect x="954" y="262" width="128" height="40" rx="8" fill="#1E293B" stroke="#6366F1" stroke-width="1.4"/>
+  <text x="1018" y="280" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Tiến độ của tôi</text>
+  <text x="1018" y="294" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">my-progress.html</text>
+
+  <rect x="1092" y="262" width="128" height="40" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1156" y="280" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Học bài 2D/3D</text>
+  <text x="1156" y="294" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">lesson-view.html</text>
+
+  <rect x="1230" y="262" width="128" height="40" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1294" y="280" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Luyện trắc nghiệm</text>
+  <text x="1294" y="294" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">quiz-taking.html</text>
+
+  <rect x="1368" y="262" width="128" height="40" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1432" y="280" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Thi thử 90 phút</text>
+  <text x="1432" y="294" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">mock-exam.html</text>
+
+  <rect x="1506" y="262" width="128" height="40" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1570" y="280" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Bảng công thức</text>
+  <text x="1570" y="294" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">formula-sheet.html</text>
+
+  <!-- Role 3: Giáo viên (teacher) -->
+  <rect x="936" y="330" width="716" height="104" rx="12" fill="#062920" stroke="#059669" stroke-width="1.5"/>
+  <rect x="954" y="344" width="188" height="26" rx="13" fill="#10B981"/>
+  <text x="1048" y="361" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="800">Vai trò 3: Giáo viên (teacher)</text>
+  <text x="1156" y="361" fill="#A7F3D0" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Trang chủ mặc định: question-bank.html  •  GV bị chặn vào trang thi HS (403)</text>
+
+  <rect x="954" y="380" width="164" height="40" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.4"/>
+  <text x="1036" y="398" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Ngân hàng câu hỏi</text>
+  <text x="1036" y="412" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">question-bank.html</text>
+
+  <rect x="1128" y="380" width="164" height="40" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1210" y="398" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Soạn bài giảng &amp; 2D/3D</text>
+  <text x="1210" y="412" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">lesson-editor.html</text>
+
+  <rect x="1302" y="380" width="164" height="40" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1384" y="398" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Quản lý đề &amp; Chấm bài</text>
+  <text x="1384" y="412" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">exam-manager.html</text>
+
+  <rect x="1476" y="380" width="158" height="40" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1555" y="398" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Thống kê lớp &amp; CSV</text>
+  <text x="1555" y="412" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">class-stats.html</text>
+
+  <!-- Role 4: Quản trị viên (admin) -->
+  <rect x="936" y="448" width="716" height="96" rx="12" fill="#21123C" stroke="#7C3AED" stroke-width="1.5"/>
+  <rect x="954" y="462" width="212" height="26" rx="13" fill="#8B5CF6"/>
+  <text x="1060" y="479" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="800">Vai trò 4: Quản trị viên (admin)</text>
+  <text x="1180" y="479" fill="#DDD6FE" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Trang chủ mặc định: admin-dashboard.html  •  Toàn quyền hệ thống</text>
+
+  <rect x="954" y="496" width="216" height="38" rx="8" fill="#1E293B" stroke="#8B5CF6" stroke-width="1.4"/>
+  <text x="1062" y="513" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Bảng điều khiển &amp; Cấu hình</text>
+  <text x="1062" y="527" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">admin-dashboard.html</text>
+
+  <rect x="1182" y="496" width="216" height="38" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1290" y="513" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Quản lý &amp; Duyệt tài khoản</text>
+  <text x="1290" y="527" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">admin-users.html</text>
+
+  <rect x="1410" y="496" width="224" height="38" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1522" y="513" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Quản lý chuyên đề &amp; Thứ tự</text>
+  <text x="1522" y="527" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">admin-topics.html</text>
+
+  <!-- Shared Authenticated Utilities -->
+  <rect x="936" y="558" width="716" height="74" rx="12" fill="#082F49" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="954" y="581" fill="#BAE6FD" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="800">Tiện ích dùng chung (yêu cầu đã đăng nhập — redirect login.html nếu là Khách)</text>
+  <rect x="954" y="590" width="216" height="32" rx="7" fill="#1E293B" stroke="#0284C7"/>
+  <text x="1062" y="610" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">profile.html (Hồ sơ)</text>
+  <rect x="1182" y="590" width="216" height="32" rx="7" fill="#1E293B" stroke="#0284C7"/>
+  <text x="1290" y="610" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">notifications.html (Thông báo)</text>
+  <rect x="1410" y="590" width="224" height="32" rx="7" fill="#1E293B" stroke="#0284C7"/>
+  <text x="1522" y="610" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">settings.html (Sáng/Tối, Reset db)</text>
+
+  <!-- Orthogonal Routing Arrows from RBAC Guard -> 4 groups -->
+  <path d="M 822 496 H 888 V 264 H 934" stroke="#6366F1" stroke-width="2.2" marker-end="url(#arrowPrimaryD)"/>
+  <path d="M 888 382 H 934" stroke="#10B981" stroke-width="2.2" marker-end="url(#arrowSuccessD)"/>
+  <path d="M 888 496 H 934" stroke="#8B5CF6" stroke-width="2.2" marker-end="url(#arrowVioletD)"/>
+  <path d="M 888 496 V 595 H 934" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowSkyD)"/>
+  <text x="846" y="489" fill="#C7D2FE" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700">allow</text>
+
+  <!-- ==================== SECTION 2: END-TO-END FLOW ==================== -->
+  <rect x="40" y="684" width="1640" height="552" rx="16" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="64" y="704" width="8" height="24" rx="4" fill="#10B981"/>
+  <text x="82" y="722" fill="#F8FAFC" font-family="Plus Jakarta Sans, Be Vietnam Pro, sans-serif" font-size="17" font-weight="800">2. Luồng nghiệp vụ End-to-End (Tạo bài → Học → Thi → Chấm → Báo cáo)</text>
+  <text x="82" y="742" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="12">Liên thông dữ liệu xuyên suốt 4 vai trò qua tầng Mock API (js/api.js + db.json / LocalStorage fallback) — không xóa cứng dữ liệu nghiệp vụ</text>
+
+  <!-- Stage 1 -->
+  <rect x="64" y="768" width="290" height="292" rx="14" fill="#062920" stroke="#059669" stroke-width="1.5"/>
+  <rect x="64" y="768" width="290" height="40" rx="14" fill="#059669"/>
+  <text x="209" y="793" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">1. TẠO BÀI &amp; NGÂN HÀNG ĐỀ</text>
+
+  <rect x="82" y="822" width="254" height="44" rx="9" fill="#1E293B" stroke="#059669"/>
+  <text x="94" y="841" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Admin duyệt TK &amp; Chuyên đề</text>
+  <text x="94" y="857" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">admin-users • admin-topics</text>
+
+  <rect x="82" y="876" width="254" height="48" rx="9" fill="#1E293B" stroke="#059669"/>
+  <text x="94" y="896" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">GV soạn bài + cấu hình 2D/3D</text>
+  <text x="94" y="913" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">lesson-editor.html (draft/publish)</text>
+
+  <rect x="82" y="934" width="254" height="54" rx="9" fill="#1E293B" stroke="#059669"/>
+  <text x="94" y="954" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Ngân hàng câu hỏi (3 định dạng)</text>
+  <text x="94" y="970" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">trac_nghiem • dung_sai • tra_loi_ngan</text>
+  <text x="94" y="982" fill="#A7F3D0" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="600">Gắn dạng bài, mẹo &amp; bẫy thường gặp</text>
+
+  <rect x="82" y="998" width="254" height="46" rx="9" fill="#1E293B" stroke="#10B981" stroke-width="1.4"/>
+  <text x="94" y="1018" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">GV lắp ghép &amp; Mở đề thi</text>
+  <text x="94" y="1034" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">exam-manager.html (exams)</text>
+
+  <!-- Stage 2 -->
+  <rect x="392" y="768" width="290" height="292" rx="14" fill="#171B36" stroke="#4F46E5" stroke-width="1.5"/>
+  <rect x="392" y="768" width="290" height="40" rx="14" fill="#4F46E5"/>
+  <text x="537" y="793" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">2. HỌC TRỰC QUAN</text>
+
+  <rect x="410" y="822" width="254" height="48" rx="9" fill="#1E293B" stroke="#4F46E5"/>
+  <text x="422" y="842" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Duyệt chuyên đề &amp; đề mẫu</text>
+  <text x="422" y="859" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">topics.html • sample-library.html</text>
+
+  <rect x="410" y="880" width="254" height="62" rx="9" fill="#1E293B" stroke="#6366F1" stroke-width="1.4"/>
+  <text x="422" y="900" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Học bài tương tác 2D/3D + AI</text>
+  <text x="422" y="916" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">lesson-view.html</text>
+  <text x="422" y="932" fill="#C7D2FE" font-family="JetBrains Mono, monospace" font-size="9.5">math-graph • math-3d • ai-engine</text>
+
+  <rect x="410" y="952" width="254" height="44" rx="9" fill="#1E293B" stroke="#4F46E5"/>
+  <text x="422" y="971" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Tra cứu công thức KaTeX</text>
+  <text x="422" y="987" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">formula-sheet.html (Đánh dấu ★)</text>
+
+  <rect x="410" y="1006" width="254" height="38" rx="9" fill="#1E293B" stroke="#6366F1"/>
+  <text x="537" y="1030" text-anchor="middle" fill="#C7D2FE" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">✓ Đánh dấu đã hoàn thành bài</text>
+
+  <!-- Stage 3 -->
+  <rect x="720" y="768" width="290" height="292" rx="14" fill="#2A1C0A" stroke="#B45309" stroke-width="1.5"/>
+  <rect x="720" y="768" width="290" height="40" rx="14" fill="#D97706"/>
+  <text x="865" y="793" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">3. LUYỆN TẬP &amp; THI THỬ</text>
+
+  <rect x="738" y="822" width="254" height="54" rx="9" fill="#1E293B" stroke="#B45309"/>
+  <text x="750" y="842" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Luyện đề theo dạng bài</text>
+  <text x="750" y="858" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">quiz-taking.html</text>
+  <text x="750" y="871" fill="#FCD34D" font-family="Be Vietnam Pro, sans-serif" font-size="9.5">Đếm ngược • Đánh dấu câu nghi ngờ</text>
+
+  <rect x="738" y="886" width="254" height="54" rx="9" fill="#1E293B" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="750" y="906" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Thi thử THPT QG (90 phút)</text>
+  <text x="750" y="922" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">mock-exam.html</text>
+  <text x="750" y="935" fill="#FCD34D" font-family="Be Vietnam Pro, sans-serif" font-size="9.5">Chế độ tập trung • Khóa sau khi nộp</text>
+
+  <rect x="738" y="950" width="254" height="44" rx="9" fill="#1E293B" stroke="#B45309"/>
+  <text x="750" y="969" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Engine xử lý đề thi chung</text>
+  <text x="750" y="985" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">js/modules/exam-engine.js</text>
+
+  <rect x="738" y="1004" width="254" height="40" rx="9" fill="#1E293B" stroke="#F59E0B"/>
+  <text x="865" y="1028" text-anchor="middle" fill="#FDE68A" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700">Nộp bài / Tự động nộp khi hết giờ</text>
+
+  <!-- Stage 4 -->
+  <rect x="1048" y="768" width="290" height="292" rx="14" fill="#2A0F14" stroke="#B91C1C" stroke-width="1.5"/>
+  <rect x="1048" y="768" width="290" height="40" rx="14" fill="#DC2626"/>
+  <text x="1193" y="793" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">4. CHẤM BÀI &amp; PHẢN HỒI</text>
+
+  <rect x="1066" y="822" width="254" height="50" rx="9" fill="#1E293B" stroke="#B91C1C"/>
+  <text x="1078" y="842" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Chấm tức thì &amp; quy đổi điểm</text>
+  <text x="1078" y="859" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">Tính correctByDang (attempts)</text>
+
+  <rect x="1066" y="882" width="254" height="50" rx="9" fill="#1E293B" stroke="#F87171" stroke-width="1.4"/>
+  <text x="1078" y="902" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Lời giải chi tiết &amp; Mẹo giải</text>
+  <text x="1078" y="919" fill="#FCA5A5" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="600">Hỗ trợ “Làm lại các câu sai”</text>
+
+  <rect x="1066" y="942" width="254" height="48" rx="9" fill="#1E293B" stroke="#B91C1C"/>
+  <text x="1078" y="962" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">GV xem bài &amp; ghi nhận xét</text>
+  <text x="1078" y="979" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">exam-manager.html (Chấm bài)</text>
+
+  <rect x="1066" y="1000" width="254" height="44" rx="9" fill="#1E293B" stroke="#B91C1C"/>
+  <text x="1078" y="1020" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Gửi thông báo phản hồi</text>
+  <text x="1078" y="1036" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">notifications.html</text>
+
+  <!-- Stage 5 -->
+  <rect x="1376" y="768" width="276" height="292" rx="14" fill="#21123C" stroke="#7C3AED" stroke-width="1.5"/>
+  <rect x="1376" y="768" width="276" height="40" rx="14" fill="#7C3AED"/>
+  <text x="1514" y="793" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="800">5. BÁO CÁO &amp; THEO DÕI</text>
+
+  <rect x="1394" y="828" width="240" height="62" rx="9" fill="#1E293B" stroke="#7C3AED"/>
+  <text x="1406" y="848" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Báo cáo cá nhân Học sinh</text>
+  <text x="1406" y="864" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">my-progress.html</text>
+  <text x="1406" y="880" fill="#DDD6FE" font-family="Be Vietnam Pro, sans-serif" font-size="10">Biểu đồ điểm &amp; cảnh báo dạng yếu</text>
+
+  <rect x="1394" y="902" width="240" height="62" rx="9" fill="#1E293B" stroke="#7C3AED"/>
+  <text x="1406" y="922" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Thống kê lớp (Giáo viên)</text>
+  <text x="1406" y="938" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">class-stats.html</text>
+  <text x="1406" y="954" fill="#DDD6FE" font-family="Be Vietnam Pro, sans-serif" font-size="10">Phổ điểm, HS yếu &amp; Xuất CSV</text>
+
+  <rect x="1394" y="976" width="240" height="64" rx="9" fill="#1E293B" stroke="#8B5CF6" stroke-width="1.4"/>
+  <text x="1406" y="996" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Dashboard Admin</text>
+  <text x="1406" y="1012" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">admin-dashboard.html</text>
+  <text x="1406" y="1028" fill="#DDD6FE" font-family="Be Vietnam Pro, sans-serif" font-size="10">KPI toàn hệ thống &amp; Cấu hình AI</text>
+
+  <!-- Stage Arrows 1 -> 2 -> 3 -> 4 -> 5 -->
+  <path d="M 354 914 H 390" stroke="#10B981" stroke-width="2.6" marker-end="url(#arrowSuccessD)"/>
+  <path d="M 682 914 H 718" stroke="#6366F1" stroke-width="2.6" marker-end="url(#arrowPrimaryD)"/>
+  <path d="M 1010 914 H 1046" stroke="#F59E0B" stroke-width="2.6" marker-end="url(#arrowWarningD)"/>
+  <path d="M 1338 914 H 1374" stroke="#8B5CF6" stroke-width="2.6" marker-end="url(#arrowVioletD)"/>
+
+  <!-- Retry loop: Stage 4 -> Stage 3 (Làm lại câu sai) -->
+  <path d="M 1193 1060 V 1094 H 865 V 1062" stroke="#F87171" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowDangerD)"/>
+  <rect x="960" y="1081" width="138" height="24" rx="12" fill="#450A0A" stroke="#991B1B"/>
+  <text x="1029" y="1097" text-anchor="middle" fill="#FECACA" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700">↻ Làm lại câu sai</text>
+
+  <!-- Data Layer: Mock API db.json / LocalStorage -->
+  <rect x="64" y="1132" width="1588" height="74" rx="12" fill="#082F49" stroke="#38BDF8" stroke-width="1.8"/>
+  <text x="86" y="1162" fill="#BAE6FD" font-family="Plus Jakarta Sans, Be Vietnam Pro, sans-serif" font-size="14" font-weight="800">Tầng dữ liệu Mock API (js/api.js  •  JSON Server db.json  •  LocalStorage Fallback / Reset)</text>
+  <text x="86" y="1186" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="11">Entities: users  •  topics  •  lessons  •  questions  •  exams  •  attempts  •  formulas  •  notifications  •  settings</text>
+  <rect x="1396" y="1150" width="234" height="38" rx="9" fill="#1E293B" stroke="#0284C7"/>
+  <text x="1513" y="1174" text-anchor="middle" fill="#BAE6FD" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">Soft Delete: Hủy / Đóng / Lưu trữ</text>
+
+  <!-- Dashed Data Sync Arrows -->
+  <path d="M 209 1060 V 1130" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrowSkyD)"/>
+  <path d="M 537 1060 V 1130" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrowSkyD)"/>
+  <path d="M 865 1094 V 1130" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrowSkyD)"/>
+  <path d="M 1193 1060 V 1130" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrowSkyD)"/>
+  <path d="M 1514 1130 V 1062" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrowSkyD)"/>
+</svg>

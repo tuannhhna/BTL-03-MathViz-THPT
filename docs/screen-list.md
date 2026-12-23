@@ -4,7 +4,7 @@ Tất cả 23 màn hình được xây dựng bằng **HTML5 + CSS3 (`css/tokens
 
 | # | Vai trò | Màn hình | Tệp HTML | JS Controller | CRUD | Phụ trách | Trạng thái bao phủ |
 |---|---|---|---|---|---|---|---|
-| 1 | Khách | Trang chủ giới thiệu (6 section) | `index.html` | `js/pages/home.js` | R | SV1 | Light/Dark, Mini-Quiz, Chart.js, Responsive |
+| 1 | Khách | Trang chủ giới thiệu (6 section) | `pages/index.html` (`index.html` gốc chuyển hướng) | `js/pages/home.js` | R / C (Newsletter) | SV1 | **Hoàn thành (`feature/sv1-index`)** — Light/Dark, Lọc Lớp 10/11/12, CTA Đăng ký/Đăng nhập, Hero KaTeX, Mini-Quiz 3 phần, Chart.js, Newsletter Validation/CRUD, Loading/Empty/Error, Responsive |
 | 2 | Khách | Danh sách chuyên đề | `topics.html` | `js/pages/topics.js` | R | SV1 | Loading, Empty, Error, Filter |
 | 3 | Khách | Thư viện đề mẫu & 3D | `sample-library.html` | `js/pages/sample-library.js` | R | SV1 | Lab 2D/3D tương tác công khai |
 | 4 | Học sinh | Học bài tương tác | `lesson-view.html` | `js/pages/lesson-view.js` | R | SV1 | Loading, Empty, Error, 2D/3D, AI-1 |

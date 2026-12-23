@@ -1,0 +1,65 @@
+================================================================================
+[SV1-01] MathViz THPT — Mockup 10 Màn Hình SV1 (Giao diện Sáng & Tối)
+================================================================================
+
+Mã task          : SV1-01
+Đề tài           : BTL-03 — MathViz THPT (Học phần CSE122)
+Tệp / Thư mục    : design/mockups/sv1/
+Nhánh Git        : docs/sv1-mockups
+Nguồn tham chiếu : pages/*.html, css/tokens.css, db.json (BTL-03-MathViz-THPT)
+
+File Figma (Chính — bổ sung chung):
+https://www.figma.com/design/XuiD998YWtC1abaQIGQAG7/MathViz-THPT?node-id=0-1&p=f
+
+File Figma tham khảo trước đó (bản SV1 riêng):
+https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu
+
+--------------------------------------------------------------------------------
+2 TỆP VECTOR FIGMA CHUẨN (KÉO THẢ TRỰC TIẾP VÀO CANVAS FIGMA)
+--------------------------------------------------------------------------------
+
+1. sv1-mockups-light.svg — Toàn bộ 10 màn hình SV1 (Light Mode #F8FAFC / #FFFFFF)
+   Gồm Desktop (1440px) + Mobile (375px) + Thanh trạng thái UI cho cả 10 trang.
+
+2. sv1-mockups-dark.svg  — Toàn bộ 10 màn hình SV1 (Dark Mode #0B0F19 / #111827)
+   Gồm Desktop (1440px) + Mobile (375px) + Thanh trạng thái UI cho cả 10 trang.
+
+Ghi chú kỹ thuật (Figma Starter Plan):
+Tài khoản Starter giới hạn 3 trang/file và hiện đã chạm hạn mức gọi MCP, nên
+2 bản vector SVG được xuất chuẩn XML để kéo thả thẳng vào file Figma
+MathViz-THPT (XuiD998YWtC1abaQIGQAG7); Figma tự động tách thành layer vector
+và văn bản có thể chỉnh sửa 100%.
+
+--------------------------------------------------------------------------------
+DANH SÁCH 10 MÀN HÌNH ĐỒNG BỘ MÃ NGUỒN THỰC TẾ (Desktop + Mobile + Sáng/Tối)
+--------------------------------------------------------------------------------
+
+Khách (3 màn hình):
+- 01. pages/index.html           — Trang chủ 6 section, Hero Oxy, Bento, Mini-Quiz
+- 02. pages/topics.html          — Danh sách chuyên đề, Filter 3 cột, Lưu lộ trình
+- 03. pages/sample-library.html  — Thư viện đề mẫu & Phòng Lab 2D/3D (Oxyz)
+
+Học sinh (5 màn hình):
+- 04. pages/lesson-view.html     — Học bài tương tác, KaTeX, Lab 2D/3D, AI-1
+- 05. pages/quiz-taking.html     — Luyện đề chuyên đề, đếm giờ, làm lại câu sai
+- 06. pages/mock-exam.html       — Phòng thi thử 3 phần THPTQG 2025, Confetti
+- 07. pages/my-progress.html     — 4 KPI, Chart.js điểm & dạng yếu, lộ trình AI-2
+- 08. pages/formula-sheet.html   — Bảng công thức KaTeX, Copy LaTeX, Flashcard
+
+Dùng chung (2 màn hình):
+- 09. pages/login.html           — Đăng nhập RBAC, chặn pending/disabled/rejected
+- 10. pages/register.html        — Đăng ký Học sinh / Giáo viên (chờ duyệt)
+
+Tất cả 10 màn hình đều có: Wireframe Low-Fi, Desktop Sáng, Desktop Tối,
+Mobile Sáng & Tối (375px song song) và Trạng thái Loading / Empty / Error.
+
+--------------------------------------------------------------------------------
+DESIGN SYSTEM TOKENS (ĐỒNG BỘ css/tokens.css) & TÀI LIỆU KÈM THEO
+--------------------------------------------------------------------------------
+
+- Light Mode (mặc định) : #F8FAFC (bg) | #FFFFFF (surface) | #0F172A (text) | #E2E8F0 (border)
+- Dark Mode (html.dark) : #0B0F19 (bg) | #111827 (surface) | #F8FAFC (text) | #334155 (border)
+- Màu nhấn              : Indigo #4F46E5/#6366F1 | Violet #7C3AED/#8B5CF6 | Emerald #10B981 | Amber #F59E0B | Rose #EF4444/#F87171
+- Font                  : Be Vietnam Pro | Plus Jakarta Sans | JetBrains Mono | KaTeX
+- Board HTML tương tác  : design/mockups/sv1/index.html
+- Tài liệu mô tả task   : design/mockups/sv1/README.md

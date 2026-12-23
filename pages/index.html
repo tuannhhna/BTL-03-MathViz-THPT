@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luyện thi Toán THPT Quốc Gia trực quan — MathViz THPT</title>
+  <meta name="description" content="MathViz THPT — Nền tảng hỗ trợ giảng dạy và luyện thi Toán THPT Quốc Gia chuẩn 2025 với đồ thị 2D động, hình học 3D Oxyz, phòng thi 3 phần và KaTeX sắc nét.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <div class="public-shell">
+    <div id="mv-header"></div>
+    <main class="public-main" id="main-content">
+      <section class="hero-section" id="hero-section">
+        <div class="hero-bg">
+          <div class="hero-grid-mask bg-coord-grid"></div>
+          <div class="hero-spotlight" id="hero-spotlight"></div>
+          <div class="hero-orb-right"></div>
+          <svg class="hero-curves" viewBox="0 0 1200 620" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <line x1="0" y1="310" x2="1200" y2="310" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 6"></line>
+            <line x1="600" y1="0" x2="600" y2="620" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 6"></line>
+            <path data-draw-path d="M 80 540 C 260 540, 320 120, 520 260 C 660 360, 740 490, 920 210 C 1010 70, 1080 120, 1150 60" stroke="#4F46E5" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"></path>
+            <path data-draw-path d="M 60 360 C 200 180, 340 500, 480 310 C 620 120, 760 500, 900 310 C 1010 170, 1100 390, 1160 280" stroke="#7C3AED" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="520" cy="260" r="5" fill="#4F46E5" fill-opacity="0.7"></circle>
+            <circle cx="740" cy="392" r="4.5" fill="#10B981" fill-opacity="0.8"></circle>
+          </svg>
+        </div>
+
+        <div class="container hero-layout">
+          <div>
+            <div class="badge badge-indigo mb-4" data-hero-stagger>
+              <i data-lucide="sparkles"></i>
+              <span>BTL-03 • Chuẩn cấu trúc THPTQG 2025</span>
+            </div>
+            <h1 class="hero-title" data-hero-stagger>
+              Chinh phục Toán THPT với <span class="gradient-text">trực quan hóa động</span>
+            </h1>
+            <p class="hero-desc" data-hero-stagger>
+              Hiểu sâu bản chất hàm số qua đồ thị 2D, xoay khối hình học không gian Oxyz bằng WebGL 3D, và rèn luyện phản xạ trong phòng thi thử 3 phần có chấm điểm tức thì cùng lời giải KaTeX.
+            </p>
+            <div class="flex flex-wrap gap-3 mt-6" data-hero-stagger>
+              <a href="#mini-quiz" class="btn btn-gradient btn-lg btn-shimmer" data-magnetic>
+                <i data-lucide="zap"></i>
+                <span>Thi thử ngay</span>
+              </a>
+              <a href="#lo-trinh" class="btn btn-outline btn-lg" data-magnetic>
+                <i data-lucide="map"></i>
+                <span>Xem lộ trình</span>
+              </a>
+              <a href="register.html" class="btn btn-secondary btn-lg" data-magnetic>
+                <i data-lucide="user-plus"></i>
+                <span>Đăng ký miễn phí</span>
+              </a>
+              <a href="login.html" class="btn btn-ghost btn-lg" data-magnetic>
+                <i data-lucide="log-in"></i>
+                <span>Đăng nhập</span>
+              </a>
+            </div>
+
+            <div class="hero-stats" data-hero-stagger>
+              <div>
+                <div class="hero-stat-num tabular-nums" id="stat-exams" data-counter="156">156</div>
+                <div class="hero-stat-label">Đề thi thử &amp; bài luyện</div>
+              </div>
+              <div>
+                <div class="hero-stat-num tabular-nums" id="stat-students" data-counter="1420">1.420</div>
+                <div class="hero-stat-label">Học sinh tham gia</div>
+              </div>
+              <div>
+                <div class="hero-stat-num tabular-nums" id="stat-avg" data-counter="8.2" data-decimals="1">8,2</div>
+                <div class="hero-stat-label">Điểm trung bình hệ thống</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card glass-panel hero-preview spotlight-card" data-hero-stagger>
+            <div class="hero-preview-accent"></div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="badge badge-violet"><i data-lucide="compass"></i> Câu hỏi xem trước</span>
+              <span class="badge badge-emerald">Giải tích 12</span>
+            </div>
+            <div class="hero-mini-graph mb-4" aria-hidden="true">
+              <svg viewBox="0 0 360 120" width="100%" height="110" fill="none">
+                <line x1="12" y1="60" x2="348" y2="60" stroke="var(--text-muted)" stroke-opacity="0.35" stroke-width="1"></line>
+                <line x1="165" y1="8" x2="165" y2="112" stroke="var(--text-muted)" stroke-opacity="0.35" stroke-width="1"></line>
+                <line x1="12" y1="36" x2="348" y2="36" stroke="#10B981" stroke-dasharray="5 5" stroke-width="1.5"></line>
+                <line x1="205" y1="8" x2="205" y2="112" stroke="#EF4444" stroke-dasharray="5 5" stroke-width="1.5"></line>
+                <path d="M 16 40 C 120 42, 180 48, 198 110" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round"></path>
+                <path d="M 212 10 C 228 32, 265 34, 344 35" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round"></path>
+                <text x="318" y="29" fill="#10B981" font-size="11" font-family="JetBrains Mono">y = 2</text>
+                <text x="211" y="106" fill="#EF4444" font-size="11" font-family="JetBrains Mono">x = 1</text>
+              </svg>
+            </div>
+            <div id="hero-preview-question" style="font-size:0.94rem;font-weight:600;line-height:1.65" class="mb-4"></div>
+            <div class="grid-2 gap-2" id="hero-preview-options"></div>
+            <div id="hero-preview-feedback" class="hidden mt-4" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="chuyen-de">
+        <div class="container">
+          <div class="section-head reveal-item">
+            <div>
+              <span class="badge badge-indigo mb-2"><i data-lucide="layers"></i> Trọng tâm ôn thi</span>
+              <h2 class="section-title">Chuyên đề cốt lõi</h2>
+              <p class="section-desc">Hệ thống bài học phân tầng từ cơ bản đến vận dụng cao, bám sát chương trình SGK mới và cấu trúc đề thi 2025.</p>
+            </div>
+            <a href="topics.html" class="btn btn-outline btn-sm shrink-0">
+              <span>Xem tất cả chuyên đề</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mb-5 reveal-item" id="home-grade-filter" role="tablist" aria-label="Lọc khóa luyện thi theo khối lớp">
+            <button type="button" class="chip-btn active" data-grade-filter="all" aria-pressed="true">Tất cả khối</button>
+            <button type="button" class="chip-btn" data-grade-filter="12" aria-pressed="false">Khóa Lớp 12</button>
+            <button type="button" class="chip-btn" data-grade-filter="11" aria-pressed="false">Khóa Lớp 11</button>
+            <button type="button" class="chip-btn" data-grade-filter="10" aria-pressed="false">Khóa Lớp 10</button>
+          </div>
+          <div class="bento-grid" id="home-bento-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section" id="mini-quiz" style="background:var(--surface-muted);border-block:1px solid var(--border)">
+        <div class="container">
+          <div class="section-head reveal-item">
+            <div>
+              <span class="badge badge-emerald mb-2"><i data-lucide="timer"></i> Phòng thi thử tương tác</span>
+              <h2 class="section-title">Làm thử nhanh 5 câu chuẩn 2025</h2>
+              <p class="section-desc">Đầy đủ cả 3 dạng thức mới: Trắc nghiệm 4 lựa chọn, Đúng / Sai theo từng ý (0,1 – 0,25 – 0,5 – 1,0đ) và Trả lời ngắn.</p>
+            </div>
+            <a href="mock-exam.html" class="btn btn-primary btn-sm shrink-0">
+              <i data-lucide="play"></i>
+              <span>Vào phòng thi đầy đủ</span>
+            </a>
+          </div>
+          <div id="home-mini-quiz-host" class="reveal-item"></div>
+        </div>
+      </section>
+
+      <section class="section" id="lo-trinh">
+        <div class="container">
+          <div class="section-head reveal-item">
+            <div>
+              <span class="badge badge-violet mb-2"><i data-lucide="trending-up"></i> Lộ trình &amp; thống kê</span>
+              <h2 class="section-title">Theo dõi tiến bộ từng ngày</h2>
+              <p class="section-desc">Phân tích điểm số theo thời gian thực, duy trì chuỗi học tập liên tiếp và ưu tiên dạng bài còn hổng kiến thức.</p>
+            </div>
+            <a href="my-progress.html" class="btn btn-outline btn-sm shrink-0" id="home-progress-cta">Mở bảng điểm của tôi</a>
+          </div>
+
+          <div class="roadmap-grid reveal-item">
+            <div class="surface-card" style="padding:24px">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                <div>
+                  <h3 style="font-size:1.05rem;font-weight:800" id="home-chart-title">Xu hướng điểm thi thử</h3>
+                  <p class="text-muted" style="font-size:0.8rem">Sắp xếp tăng dần theo thời gian nộp bài</p>
+                </div>
+                <span class="badge badge-emerald tabular-nums" id="home-delta-badge">+0,0 điểm</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="home-score-chart" aria-label="Biểu đồ xu hướng điểm thi thử"></canvas>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-5">
+              <div class="surface-card" style="padding:22px">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-muted" style="font-size:0.78rem;font-weight:600">Chuỗi ngày học liên tiếp</p>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span class="tabular-nums" style="font-size:2rem;font-weight:800;color:var(--warning)" id="home-streak-val" data-counter="14">14</span>
+                      <span class="text-secondary" style="font-size:0.9rem;font-weight:600">ngày</span>
+                    </div>
+                  </div>
+                  <div class="topic-icon-box icon-amber"><i data-lucide="flame"></i></div>
+                </div>
+                <div class="streak-row" id="home-streak-row"></div>
+              </div>
+
+              <div class="surface-card" style="padding:22px">
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="topic-icon-box icon-violet" style="width:36px;height:36px"><i data-lucide="sparkles"></i></div>
+                  <div>
+                    <h3 style="font-size:0.95rem;font-weight:800">Gợi ý cải thiện trọng tâm</h3>
+                    <p class="text-muted" style="font-size:0.76rem">Ưu tiên phần dễ ăn điểm trước</p>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <a href="sample-library.html" class="lesson-list-item">
+                    <div class="flex items-center justify-between gap-2">
+                      <strong style="font-size:0.86rem">Hình học không gian Oxyz</strong>
+                      <span class="badge badge-rose">Ưu tiên cao</span>
+                    </div>
+                    <p class="text-muted mt-1" style="font-size:0.78rem">Luyện trực quan mặt phẳng, khoảng cách và góc trong Lab 3D.</p>
+                  </a>
+                  <a href="lesson-view.html" class="lesson-list-item">
+                    <div class="flex items-center justify-between gap-2">
+                      <strong style="font-size:0.86rem">Đồ thị hàm phân thức &amp; Tiệm cận</strong>
+                      <span class="badge badge-amber">Cần ôn lại</span>
+                    </div>
+                    <p class="text-muted mt-1" style="font-size:0.78rem">Tránh bẫy điều kiện xác định khi đọc bảng biến thiên.</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="bang-xep-hang" style="padding-top:16px">
+        <div class="container">
+          <div class="section-head reveal-item">
+            <div>
+              <span class="badge badge-amber mb-2"><i data-lucide="trophy"></i> Bảng xếp hạng tuần</span>
+              <h2 class="section-title">Top học sinh nổi bật</h2>
+              <p class="section-desc">Sử dụng tên tài khoản tượng trưng để minh họa dữ liệu xếp hạng theo điểm cao nhất và chuỗi học tập.</p>
+            </div>
+          </div>
+          <div class="table-wrap reveal-item">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Học sinh</th>
+                  <th>Lớp</th>
+                  <th>Chuỗi học</th>
+                  <th>Điểm TB</th>
+                  <th class="text-right">Cao nhất</th>
+                </tr>
+              </thead>
+              <tbody id="home-leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="mv-footer"></div>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="../js/db-seed.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/auth.js"></script>
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/modules/exam-engine.js"></script>
+  <script defer src="../js/pages/home.js"></script>
+</body>
+</html>

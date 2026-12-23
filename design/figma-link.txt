@@ -1,28 +1,43 @@
-Mã task: COMMON-05
-Dự án: BTL-03: MathViz THPT – Hệ thống hỗ trợ giảng dạy và học tập môn Toán THPT
-GitHub Repo: https://github.com/tuannhhna/BTL-03-MathViz-THPT
-Nhánh Git mục tiêu: docs/design-sitemap-flow
-Link PR / Commit: [Cập nhật sau khi tạo PR]
+# Design Reference — BTL-03: MathViz THPT (COMMON-05 & SV1-01)
 
-Link Figma (FigJam Board):
-https://www.figma.com/board/XoFjMU37MPCEfN2Oxaa7t6
+## 1. COMMON-05 — Sơ đồ điều hướng 4 vai trò & Luồng End-to-End (Sáng & Tối)
+- **Nhánh Git:** `docs/design-sitemap-flow`
+- **File Figma mục tiêu (bổ sung Sơ đồ Sáng & Tối):**
+  https://www.figma.com/design/XuiD998YWtC1abaQIGQAG7/MathViz-THPT?node-id=0-1&p=f
+- **Board FigJam gốc (COMMON-05):**
+  https://www.figma.com/board/XoFjMU37MPCEfN2Oxaa7t6
+- **Tệp sơ đồ Vector (kéo-thả thẳng vào Figma, editable 100%):**
+  - Giao diện Sáng (Light Mode `#F8FAFC / #FFFFFF`): `design/sitemap-flow-light.svg`
+  - Giao diện Tối (Dark Mode `#0B0F19 / #111827`): `design/sitemap-flow-dark.svg`
+  - Board xem trước tương tác (Sáng / Tối / Song song): `design/sitemap-flow.html`
 
-Tên file FigJam: BTL-03 MathViz THPT - COMMON-05 Sitemap & User Flow
-File Key: XoFjMU37MPCEfN2Oxaa7t6
+### Sơ đồ điều hướng 4 vai trò (đồng bộ `js/auth.js`)
+- **Khách (Public — `allow`):** `index.html`, `pages/topics.html`, `pages/sample-library.html`, `pages/404.html`
+- **Xác thực & RBAC Guard (`enforcePageAccess`):** `pages/login.html` (`?redirect=...`), `pages/register.html`, `pages/forgot-password.html`, kiểm tra trạng thái (`pending`/`disabled`/`rejected`), `pages/403.html?from=...`
+- **Học sinh (`student` — mặc định `my-progress.html`):** `my-progress.html`, `lesson-view.html`, `quiz-taking.html`, `mock-exam.html`, `formula-sheet.html`
+- **Giáo viên (`teacher` — mặc định `question-bank.html`):** `question-bank.html`, `lesson-editor.html`, `exam-manager.html`, `class-stats.html`
+- **Quản trị viên (`admin` — mặc định `admin-dashboard.html`):** `admin-dashboard.html`, `admin-users.html`, `admin-topics.html` (+ toàn quyền)
+- **Tiện ích dùng chung (yêu cầu đăng nhập):** `profile.html`, `notifications.html`, `settings.html` (Sáng/Tối `mathviz_theme`, Reset `db.json`)
 
-Danh mục sơ đồ trên board:
-1. COMMON-05 Sơ đồ điều hướng 4 vai trò (Sitemap)
-   - Khách (Guest - SV1): index.html, topics.html, sample-library.html
-   - Xác thực & Phân quyền: login.html, register.html, forgot-password.html, Kiểm tra vai trò, 403.html, 404.html
-   - Học sinh (Student - SV1): lesson-view.html, quiz-taking.html, mock-exam.html, my-progress.html, formula-sheet.html
-   - Giáo viên (Teacher - SV2): lesson-editor.html, question-bank.html, exam-manager.html, class-stats.html
-   - Quản trị viên (Admin - SV3): admin-dashboard.html, admin-users.html, admin-topics.html
-   - Tiện ích dùng chung: profile.html, notifications.html, settings.html
+### Luồng nghiệp vụ End-to-End (đồng bộ `js/pages/*`, `js/modules/*`, `db.json`)
+1. **Tạo bài & Ngân hàng đề:** `admin-users` / `admin-topics` → `lesson-editor` (2D/3D) & `question-bank` (`trac_nghiem`, `dung_sai`, `tra_loi_ngan`) → `exam-manager`
+2. **Học trực quan:** `topics` / `sample-library` → `lesson-view` (`math-graph.js`, `math-3d.js`, `ai-engine.js`) & `formula-sheet` (KaTeX) → Đánh dấu đã học
+3. **Luyện tập & Thi thử:** `quiz-taking` / `mock-exam` (`exam-engine.js`) → Nộp bài / Tự động nộp hết giờ
+4. **Chấm bài & Phản hồi:** Chấm tức thì (`correctByDang` → `attempts`), xem lời giải / làm lại câu sai → GV nhận xét (`exam-manager`) → `notifications`
+5. **Báo cáo & Theo dõi:** `my-progress` (HS), `class-stats` (GV + xuất CSV), `admin-dashboard` (KPI & cấu hình)
+- **Tầng dữ liệu:** `js/api.js` + JSON Server `db.json` / `LocalStorage` fallback (xóa mềm: Hủy / Đóng / Lưu trữ)
 
-2. COMMON-05 Luồng nghiệp vụ End-to-End
-   - Giai đoạn 1 (Tạo bài & Ngân hàng đề): admin-topics -> lesson-editor, question-bank -> exam-manager
-   - Giai đoạn 2 (Học trực quan): topics -> lesson-view -> đánh dấu đã học
-   - Giai đoạn 3 (Luyện tập & Thi thử): chọn chế độ thi -> quiz-taking / mock-exam -> nộp bài / tự nộp hết giờ
-   - Giai đoạn 4 (Chấm bài & Phản hồi): chấm tức thì & phân tích dạng -> xem lời giải / làm lại câu sai -> giáo viên chấm & nhận xét -> notifications
-   - Giai đoạn 5 (Báo cáo & Theo dõi): my-progress, class-stats, admin-dashboard
-   - Tầng dữ liệu: Mock API db.json
+============================================================
+
+## 2. Design System Tokens (đồng bộ `css/tokens.css`)
+- **Theme mặc định (Light Mode):** `#F8FAFC` (bg) | `#FFFFFF` (surface) | `#F1F5F9` (muted) | `#0F172A` (text) | `#E2E8F0` (border)
+- **Theme tối (Dark Mode):** `#0B0F19` (bg) | `#111827` (surface) | `#1E293B` (muted) | `#F8FAFC` (text) | `#334155` (border)
+- **Màu nhấn:** Indigo `#4F46E5` / `#6366F1` | Violet `#7C3AED` / `#8B5CF6` | Emerald `#10B981` | Amber `#F59E0B` | Rose `#EF4444` / `#F87171` | Sky `#0EA5E9` / `#38BDF8`
+- **Bộ font:** Be Vietnam Pro + Plus Jakarta Sans + JetBrains Mono + KaTeX
+
+============================================================
+
+## 3. SV1-01 — Wireframe & Mockup (10 màn hình SV1)
+- **Figma Design File (Live — 3 trang, 10 màn hình):**
+  https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu
+- **Tài liệu kèm theo:** `design/mockups/sv1/figma-design.txt`, `design/mockups/sv1/index.html`, `design/mockups/sv1/README.md`

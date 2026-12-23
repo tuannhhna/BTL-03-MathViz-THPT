@@ -1,4 +1,4 @@
-Link Figma (FigJam Board):
+Link Figma (FigJam Board — COMMON-05):
 https://www.figma.com/board/XoFjMU37MPCEfN2Oxaa7t6
 
 Tên file FigJam: BTL-03 MathViz THPT - COMMON-05 Sitemap & User Flow
@@ -20,3 +20,20 @@ Danh mục sơ đồ trên board:
    - Giai đoạn 4 (Chấm bài & Phản hồi): chấm tức thì & phân tích dạng -> xem lời giải / làm lại câu sai -> giáo viên chấm & nhận xét -> notifications
    - Giai đoạn 5 (Báo cáo & Theo dõi): my-progress, class-stats, admin-dashboard
    - Tầng dữ liệu: Mock API db.json
+
+============================================================
+
+Link Figma (Design File — SV1-01 Mockups 10 màn hình SV1):
+https://www.figma.com/design/k8DN0PKGgMvMUXRTUoMlVu
+
+Tên file Figma: BTL-03 MathViz THPT - SV1-01 Mockups (10 Màn hình)
+File Key: k8DN0PKGgMvMUXRTUoMlVu
+Người phụ trách: SV1 - Quý Nguyên
+Chi tiết liên kết: design/mockups/sv1/figma-design.txt
+Board HTML tương tác: design/mockups/sv1/index.html
+Tài liệu mô tả task: design/mockups/sv1/README.md
+
+Danh sách 3 trang Figma:
+1. Page 1 — 01 - Design System & Dùng chung (login, register) (node-id=0-1)
+2. Page 2 — 02 - Khách (index, topics, sample-library) (node-id=2-2)
+3. Page 3 — 03 - Học sinh (lesson, quiz, mock-exam, progress, formula) (node-id=2-3)

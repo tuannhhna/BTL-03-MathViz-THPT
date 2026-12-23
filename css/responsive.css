@@ -1,0 +1,203 @@
+/* ============================================================================
+   MathViz THPT (BTL-03 · CSE122) — Responsive & Reduced Motion Rules
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-layout,
+  .roadmap-grid,
+  .lab-layout,
+  .lesson-layout,
+  .exam-room-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento-span-4,
+  .bento-span-2 {
+    grid-column: span 1;
+  }
+
+  .bento-grid > :first-child {
+    grid-column: span 2;
+  }
+
+  /* Sidebar turns into off-canvas drawer */
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-105%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-mobile-close,
+  .sidebar-mobile-open {
+    display: inline-flex;
+  }
+
+  .workspace-topbar {
+    padding: 12px 16px;
+  }
+
+  .workspace-main {
+    padding: 18px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .site-header {
+    padding: 10px 12px 0;
+  }
+
+  .floating-nav {
+    padding: 8px 12px;
+  }
+
+  .public-main {
+    padding-top: 76px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .filter-bar,
+  .filter-bar-4,
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-grid > :first-child {
+    grid-column: span 1;
+  }
+
+  .tf-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .hero-section {
+    padding: 20px 0 48px;
+  }
+
+  .section {
+    padding: 46px 0;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+  }
+
+  .lab3d-canvas-wrap {
+    height: 290px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    gap: 10px;
+  }
+
+  .user-name-label,
+  .nav-cta-desktop {
+    display: none !important;
+  }
+
+  .brand-sub {
+    display: none !important;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+  }
+
+  .modal-body,
+  .modal-head {
+    padding-inline: 16px;
+  }
+
+  .qa-panel {
+    width: calc(100vw - 32px);
+    max-width: 290px;
+  }
+}
+
+/* ---------- Reduced Motion Compliance ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .btn-shimmer::after {
+    display: none;
+    animation: none;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduce-motion-active {
+  scroll-behavior: auto !important;
+}
+
+.reduce-motion-active .btn-shimmer::after {
+  display: none;
+  animation: none;
+}
+
+.reduce-motion-active .reveal-item {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.reduce-motion-active *,
+.reduce-motion-active *::before,
+.reduce-motion-active *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

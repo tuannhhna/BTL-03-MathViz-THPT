@@ -1,0 +1,176 @@
+:root {
+  /* Fonts */
+  --font-sans: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Mode Palette (Default — Stripe Academic clean) */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface-glass-strong: rgba(255, 255, 255, 0.94);
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  /* Brand & Semantic Accents */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --primary-text: #4338ca;
+
+  --secondary: #7c3aed;
+  --secondary-soft: #f5f3ff;
+  --secondary-text: #6d28d9;
+
+  --success: #10b981;
+  --success-hover: #059669;
+  --success-soft: #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-text: #065f46;
+
+  --warning: #f59e0b;
+  --warning-soft: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-text: #92400e;
+
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #991b1b;
+
+  --sky: #0ea5e9;
+  --sky-soft: #f0f9ff;
+  --sky-border: #bae6fd;
+  --sky-text: #075985;
+
+  /* Coordinate Grid & Spotlight */
+  --grid-line: rgba(79, 70, 229, 0.10);
+  --grid-axis: rgba(15, 23, 42, 0.22);
+  --spotlight-color: rgba(79, 70, 229, 0.14);
+
+  /* Elevation & Radius */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 4px 24px -8px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-nav: 0 12px 36px -14px rgba(15, 23, 42, 0.15), 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 22px 48px -18px rgba(15, 23, 42, 0.20);
+
+  /* KaTeX font scaling */
+  --katex-scale: 1;
+}
+
+html.dark {
+  --bg: #0b0f19;
+  --surface: #111827;
+  --surface-muted: #1e293b;
+  --surface-glass: rgba(17, 24, 39, 0.82);
+  --surface-glass-strong: rgba(15, 23, 42, 0.92);
+  --border: rgba(148, 163, 184, 0.20);
+  --border-strong: rgba(148, 163, 184, 0.34);
+
+  --text: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #94a3b8;
+
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-soft: rgba(99, 102, 241, 0.18);
+  --primary-text: #c7d2fe;
+
+  --secondary: #8b5cf6;
+  --secondary-soft: rgba(139, 92, 246, 0.18);
+  --secondary-text: #ddd6fe;
+
+  --success: #10b981;
+  --success-hover: #34d399;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --success-border: rgba(16, 185, 129, 0.42);
+  --success-text: #ecfdf5;
+
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --warning-border: rgba(245, 158, 11, 0.42);
+  --warning-text: #fef3c7;
+
+  --danger: #f87171;
+  --danger-hover: #fca5a5;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --danger-border: rgba(248, 113, 113, 0.42);
+  --danger-text: #fee2e2;
+
+  --sky: #38bdf8;
+  --sky-soft: rgba(14, 165, 233, 0.18);
+  --sky-border: rgba(56, 189, 248, 0.38);
+  --sky-text: #bae6fd;
+
+  --grid-line: rgba(99, 102, 241, 0.16);
+  --grid-axis: rgba(148, 163, 184, 0.30);
+  --spotlight-color: rgba(124, 58, 237, 0.22);
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.32), 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 8px 32px -12px rgba(0, 0, 0, 0.62), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --shadow-nav: 0 14px 44px -16px rgba(0, 0, 0, 0.74), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --shadow-xl: 0 26px 56px -18px rgba(0, 0, 0, 0.8);
+}
+
+/* Guarantee crisp KaTeX contrast in both Light and Dark mode */
+.katex-wrapper {
+  font-size: calc(1em * var(--katex-scale));
+}
+
+.katex-wrapper .katex-display {
+  margin: 0.6rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0.05rem;
+}
+
+.katex {
+  font-size: 1.04em;
+  color: inherit;
+}
+
+html.dark .katex {
+  color: inherit;
+}
+
+html.dark .option-btn.is-correct,
+html.dark .option-btn.is-correct .katex,
+html.dark .callout-success,
+html.dark .callout-success .katex,
+html.dark .badge-emerald {
+  color: #ecfdf5 !important;
+}
+
+html.dark .option-btn.is-wrong,
+html.dark .option-btn.is-wrong .katex,
+html.dark .callout-danger,
+html.dark .callout-danger .katex,
+html.dark .badge-rose {
+  color: #fee2e2 !important;
+}
+
+html.dark .callout-warning,
+html.dark .callout-warning .katex {
+  color: #fef3c7 !important;
+}
+
+html.dark .callout-info,
+html.dark .callout-info .katex {
+  color: #e0e7ff !important;
+}
+
+.katex * {
+  border-color: currentColor;
+}

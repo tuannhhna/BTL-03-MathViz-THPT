@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng Lab 2D/3D & Công thức — MathViz THPT</title>
+  <meta name="description" content="Trải nghiệm trực tiếp đồ thị hàm số 2D đồng bộ bảng biến thiên, hình học 3D Oxyz bằng Three.js và công thức Toán THPT trọng tâm.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <div class="public-shell">
+    <div id="mv-header"></div>
+    <main class="public-main" id="main-content">
+      <section class="page-section">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <span class="badge badge-violet mb-2"><i data-lucide="box"></i> Trực quan hóa tương tác</span>
+              <h1 class="page-title">Phòng Lab 2D / 3D &amp; Công thức</h1>
+              <p class="page-sub">Kéo thanh trượt để thay đổi hệ số hàm số, xoay mô hình 3D Oxyz và tra cứu nhanh các công thức Toán THPT trọng tâm.</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" class="tab-btn active" id="sl-tab-2d"><i data-lucide="line-chart"></i> Đồ thị 2D &amp; BBT</button>
+              <button type="button" class="tab-btn" id="sl-tab-3d"><i data-lucide="box"></i> Hình học 3D Oxyz</button>
+            </div>
+          </div>
+
+          <div class="surface-card mb-8" style="padding:20px" id="sl-lab-host"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4 flex-wrap">
+              <div>
+                <h2 style="font-size:1.35rem;font-weight:800">Công thức nền tảng</h2>
+                <p class="text-muted" style="font-size:0.86rem">Trích xuất từ sổ tay công thức KaTeX của hệ thống — Nhấn biểu tượng ghi chú để xem mẹo nhớ nhanh</p>
+              </div>
+              <a href="formula-sheet.html" class="btn btn-outline btn-sm"><i data-lucide="compass"></i> Mở toàn bộ sổ tay</a>
+            </div>
+            <div id="sl-formulas-host"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="mv-footer"></div>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/modules/math-graph.js"></script>
+  <script defer src="js/modules/math-3d.js"></script>
+  <script defer src="js/pages/sample-library.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý đề & chấm bài — MathViz THPT</title>
+  <meta name="description" content="Xây dựng đề thi từ ngân hàng câu hỏi, theo dõi bài nộp, chấm điều chỉnh điểm và gửi phản hồi cho học sinh.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <div class="workspace-shell">
+    <div id="mv-sidebar"></div>
+    <div class="workspace-col">
+      <div id="mv-topbar"><h1 class="sr-only">Quản lý đề và chấm bài</h1></div>
+      <main class="workspace-main" id="main-content">
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div class="tabs-row" style="margin-bottom:0">
+            <button type="button" class="tab-btn active" id="em-tab-exams">Danh sách đề thi</button>
+            <button type="button" class="tab-btn" id="em-tab-subs">Bài nộp &amp; Chấm điểm</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="em-create-btn">
+            <i data-lucide="plus"></i> Tạo đề thi mới
+          </button>
+        </div>
+
+        <div class="surface-card filter-bar filter-bar-4" id="em-exam-filters">
+          <div class="input-icon-wrap">
+            <i data-lucide="search"></i>
+            <input type="search" id="em-ex-search" class="input" placeholder="Tìm tên đề thi, mô tả…" aria-label="Tìm đề thi">
+          </div>
+          <select id="em-ex-topic" class="select" aria-label="Lọc đề theo chuyên đề">
+            <option value="all">Tất cả chuyên đề</option>
+          </select>
+          <select id="em-ex-mode" class="select" aria-label="Lọc theo chế độ đề">
+            <option value="all">Tất cả chế độ</option>
+            <option value="mock">Thi thử</option>
+            <option value="quiz">Đề luyện</option>
+          </select>
+          <select id="em-ex-status" class="select" aria-label="Lọc theo trạng thái đề">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="published">Đã xuất bản</option>
+            <option value="draft">Bản nháp</option>
+            <option value="closed">Đã đóng</option>
+          </select>
+        </div>
+
+        <div class="surface-card filter-bar hidden" id="em-sub-filters">
+          <div class="input-icon-wrap">
+            <i data-lucide="search"></i>
+            <input type="search" id="em-sub-search" class="input" placeholder="Tìm tên học sinh hoặc đề thi…" aria-label="Tìm bài nộp">
+          </div>
+          <select id="em-sub-exam" class="select" aria-label="Lọc bài nộp theo đề thi">
+            <option value="all">Tất cả đề thi</option>
+          </select>
+          <select id="em-sub-status" class="select" aria-label="Lọc bài nộp theo trạng thái chấm">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="completed">Chờ nhận xét</option>
+            <option value="graded">Đã phản hồi</option>
+          </select>
+        </div>
+
+        <div id="em-host"></div>
+      </main>
+    </div>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pages/exam-manager.js"></script>
+</body>
+</html>

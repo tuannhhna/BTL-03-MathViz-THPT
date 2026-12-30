@@ -49,6 +49,22 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  async function notifyStudentsExamPublished(exam) {
+    if (!exam || !MV.api || typeof MV.api.createNotification !== 'function') return;
+    var modeLabel = exam.mode === 'mock' ? 'đề thi thử' : 'đề luyện tập';
+    var qCount = Array.isArray(exam.questionIds) ? exam.questionIds.length : 0;
+    var linkPage = exam.mode === 'mock' ? 'mock-exam.html' : 'quiz-taking.html';
+    await MV.api.createNotification({
+      userId: null,
+      targetRole: 'student',
+      title: 'Đã xuất bản ' + modeLabel + ': ' + exam.title,
+      message: ((user && user.name) || 'Giáo viên') + ' vừa xuất bản đề gồm ' + qCount + ' câu (' + (exam.durationMinutes || 0) + ' phút). Hãy vào làm bài ngay.',
+      type: 'info',
+      read: false,
+      link: linkPage + '?exam=' + exam.id,
+    });
+  }
+
   function openExamModal(editing) {
     var db = MV.api.readDbSync();
     var activeQs = db.questions.filter(function (q) { return q.status === 'active'; });
@@ -203,13 +219,24 @@ document.addEventListener('DOMContentLoaded', function () {
           };
 
           if (editing) {
-            await MV.api.updateExam(editing.id, payload);
+            var wasPublished = editing.status === 'published';
+            var updated = await MV.api.updateExam(editing.id, payload);
             await safeLog('UPDATE_EXAM', 'exam', editing.id, 'Cập nhật đề thi: ' + title);
-            ui.toast('Đã cập nhật đề thi!', 'success');
+            if (!wasPublished && payload.status === 'published') {
+              await notifyStudentsExamPublished(updated || Object.assign({}, editing, payload));
+              ui.toast('Đã xuất bản đề thi và gửi thông báo tới học sinh!', 'success');
+            } else {
+              ui.toast('Đã cập nhật đề thi!', 'success');
+            }
           } else {
             var created = await MV.api.createExam(payload);
             await safeLog('CREATE_EXAM', 'exam', created.id, 'Tạo đề thi mới: ' + title);
-            ui.toast('Đã tạo đề thi mới!', 'success');
+            if (payload.status === 'published') {
+              await notifyStudentsExamPublished(created);
+              ui.toast('Đã tạo, xuất bản đề thi và gửi thông báo tới học sinh!', 'success');
+            } else {
+              ui.toast('Đã tạo đề thi mới!', 'success');
+            }
           }
           ui.closeModal();
           load();
@@ -410,9 +437,10 @@ document.addEventListener('DOMContentLoaded', function () {
         b.addEventListener('click', async function () {
           var id = Number(b.dataset.emPub);
           var ex = exams.find(function (x) { return x.id === id; });
-          await MV.api.updateExam(id, { status: 'published' });
+          var publishedEx = await MV.api.updateExam(id, { status: 'published' });
           await safeLog('PUBLISH_EXAM', 'exam', id, 'Xuất bản đề thi: ' + (ex ? ex.title : '#' + id));
-          ui.toast('Đã xuất bản đề thi!', 'success');
+          await notifyStudentsExamPublished(publishedEx || ex);
+          ui.toast('Đã xuất bản đề thi và gửi thông báo tới học sinh!', 'success');
           load();
         });
       });

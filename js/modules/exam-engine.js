@@ -83,6 +83,7 @@
       secondsLeft: durationMin * 60,
       submitted: false,
       openSol: {},
+      incompleteQId: null,
     };
     var timerId = null;
     var lastRenderedIdx = -1;
@@ -152,6 +153,37 @@
       return false;
     }
 
+    function isQuestionComplete(item) {
+      var a = state.answers[item.id];
+      if (!a) return false;
+      if (item.format === 'trac_nghiem') return a.selectedIndex !== null && a.selectedIndex !== undefined;
+      if (item.format === 'dung_sai') {
+        var stmts = item.trueFalseItems || [];
+        if (stmts.length === 0) return a.items && Object.keys(a.items).length > 0;
+        return stmts.every(function (st) {
+          return a.items && typeof a.items[st.id] === 'boolean';
+        });
+      }
+      if (item.format === 'tra_loi_ngan') return String(a.text || '').trim().length > 0;
+      return false;
+    }
+
+    function countMissingStatements(item) {
+      if (item.format !== 'dung_sai') return 0;
+      var stmts = item.trueFalseItems || [];
+      var a = state.answers[item.id];
+      return stmts.filter(function (st) {
+        return !(a && a.items && typeof a.items[st.id] === 'boolean');
+      }).length;
+    }
+
+    function findFirstIncompleteIdx() {
+      for (var i = 0; i < questions.length; i++) {
+        if (!isQuestionComplete(questions[i])) return i;
+      }
+      return -1;
+    }
+
     function countAnswered() {
       var c = 0;
       questions.forEach(function (item) {
@@ -163,7 +195,7 @@
     function renderDangBreakdown(byDang) {
       var keys = Object.keys(byDang || {});
       if (keys.length === 0) return '';
-      return '<div class="surface-card mt-4" style="padding:16px">' +
+      return '<div class="surface-card exam-side-breakdown" style="padding:14px">' +
         '<div style="font-size:0.76rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Phân tích tỉ lệ đúng theo dạng bài (correctByDang)</div>' +
         '<div class="flex flex-wrap gap-2 mb-3">' +
           keys.map(function (k) {
@@ -262,9 +294,10 @@
               (wrongIds.length > 0 && onRetryWrong ? '<button type="button" class="btn btn-primary btn-sm" id="mv-retry-wrong"><i data-lucide="rotate-ccw"></i> Làm lại ' + wrongIds.length + ' câu sai</button>' : '') +
               '<button type="button" class="btn btn-outline btn-sm" id="mv-reset-exam"><i data-lucide="rotate-ccw"></i> Làm lại</button>' +
             '</div>' +
-          '</div>' +
-          (!isMini ? renderDangBreakdown(graded.byDang) : '')
+          '</div>'
         : '';
+
+      var dangBreakdownHtml = (state.submitted && !isMini) ? renderDangBreakdown(graded.byDang) : '';
 
       var paletteHtml = '<div class="q-palette">' + questions.map(function (item, idx) {
         var cls = 'q-dot';
@@ -297,7 +330,10 @@
               (!isMini ? '<button type="button" class="chip-btn ' + (state.flagged[q.id] ? 'active' : '') + '" id="mv-flag-btn"><i data-lucide="flag" style="width:12px;height:12px;vertical-align:-2px"></i> ' + (state.flagged[q.id] ? 'Đã đánh dấu' : 'Đánh dấu') + '</button>' : '') +
             '</div>' +
             '<p style="font-size:1.05rem;font-weight:600;line-height:1.65">' + ui.renderMathInText(q.content) + '</p>' +
-            inputHtml + solHtml + resultBanner +
+            ((!state.submitted && state.incompleteQId === q.id && !isQuestionComplete(q))
+              ? '<div class="callout callout-warning mt-4" id="mv-incomplete-callout" role="alert"><i data-lucide="alert-circle"></i><span><strong>Chưa hoàn thiện câu hỏi này:</strong> Vui lòng ' + (q.format === 'dung_sai' ? ('chọn Đúng / Sai cho đầy đủ tất cả các mệnh đề (còn ' + countMissingStatements(q) + ' mệnh đề chưa chọn)') : (q.format === 'tra_loi_ngan' ? 'nhập đáp số ngắn' : 'chọn 1 đáp án')) + ' trước khi nộp bài.</span></div>'
+              : '') +
+            inputHtml + solHtml +
             '<div class="flex flex-wrap items-center justify-between gap-3 mt-6" style="padding-top:18px;border-top:1px solid var(--border)">' +
               (isMini ? paletteHtml : '<span></span>') +
               '<div class="flex gap-2">' +
@@ -307,6 +343,7 @@
                   : (!state.submitted ? '<button type="button" class="btn btn-success btn-sm" id="mv-submit-btn">Nộp bài &amp; Chấm điểm</button>' : '')) +
               '</div>' +
             '</div>' +
+            resultBanner +
           '</div>' +
         '</div>';
 
@@ -322,6 +359,7 @@
                 paletteHtml +
                 '<p class="text-muted mt-4" style="font-size:0.75rem">Chấm theo cấu trúc THPTQG 2025. Nhấn vào số câu để di chuyển nhanh.</p>' +
               '</div>' +
+              dangBreakdownHtml +
             '</aside>' +
           '</div>';
       }
@@ -358,6 +396,11 @@
           }
           var cntEl = container.querySelector('#mv-answered-count');
           if (cntEl) cntEl.textContent = String(countAnswered());
+          if (state.incompleteQId === q.id && isQuestionComplete(q)) {
+            state.incompleteQId = null;
+            var calloutEl = container.querySelector('#mv-incomplete-callout');
+            if (calloutEl) calloutEl.remove();
+          }
         });
       }
       container.querySelectorAll('[data-goto]').forEach(function (btn) {
@@ -386,16 +429,33 @@
       }
 
       var subHandler = function () {
-        if (isMini) submitNow();
-        else {
-          ui.confirmDialog({
-            title: 'Xác nhận nộp bài?',
-            message: 'Bạn đã trả lời ' + countAnswered() + '/' + questions.length + ' câu hỏi. Hệ thống sẽ chấm điểm tức thì.',
-            confirmText: 'Nộp bài ngay',
-            variant: 'primary',
-            onConfirm: submitNow,
-          });
+        if (isMini) {
+          submitNow();
+          return;
         }
+        var firstInc = findFirstIncompleteIdx();
+        if (firstInc !== -1) {
+          var missingQ = questions[firstInc];
+          state.idx = firstInc;
+          state.incompleteQId = missingQ.id;
+          render();
+          var cardEl = container.querySelector('.exam-card');
+          if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          var shortInp = container.querySelector('#mv-sa-' + missingQ.id);
+          if (shortInp) shortInp.focus();
+          ui.toast('Vui lòng hoàn thiện Câu ' + String(firstInc + 1).padStart(2, '0') + ' trước khi nộp bài.', 'warning');
+          return;
+        }
+        state.incompleteQId = null;
+        ui.confirmDialog({
+          title: 'Xác nhận nộp bài?',
+          message: 'Bạn đã hoàn thiện ' + questions.length + '/' + questions.length + ' câu hỏi. Hệ thống sẽ chấm điểm tức thì.',
+          confirmText: 'Nộp bài ngay',
+          variant: 'primary',
+          onConfirm: submitNow,
+        });
       };
       var subB = container.querySelector('#mv-submit-btn');
       var subTop = container.querySelector('#mv-submit-top');
@@ -407,6 +467,7 @@
         resetB.addEventListener('click', function () {
           state.idx = 0; state.answers = {}; state.flagged = {};
           state.secondsLeft = durationMin * 60; state.submitted = false; state.openSol = {};
+          state.incompleteQId = null;
           lastRenderedIdx = -1;
           startTimer(); render();
         });

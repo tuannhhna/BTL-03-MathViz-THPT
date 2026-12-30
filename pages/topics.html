@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách chuyên đề — MathViz THPT</title>
+  <meta name="description" content="Khám phá toàn bộ chuyên đề Toán THPT lớp 10, 11, 12 trên MathViz THPT với tiến độ hoàn thành và bộ lọc thông minh.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <div class="public-shell">
+    <div id="mv-header"></div>
+    <main class="public-main" id="main-content">
+      <section class="page-section">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <span class="badge badge-indigo mb-2"><i data-lucide="layers"></i> Lộ trình kiến thức</span>
+              <h1 class="page-title">Danh sách chuyên đề Toán THPT</h1>
+              <p class="page-sub">Chọn chuyên đề để mở bài học tương tác, đồ thị động 2D/3D và bộ câu hỏi luyện tập theo dạng bài.</p>
+            </div>
+            <div class="flex gap-2 shrink-0 flex-wrap">
+              <button type="button" class="btn btn-primary btn-sm" id="tp-open-lead-btn"><i data-lucide="mail-plus"></i> Đăng ký quan tâm chuyên đề</button>
+              <a href="sample-library.html" class="btn btn-outline btn-sm"><i data-lucide="box"></i> Thư viện mô hình 3D</a>
+            </div>
+          </div>
+
+          <div class="surface-card filter-bar">
+            <div class="input-icon-wrap">
+              <i data-lucide="search"></i>
+              <input type="search" id="topics-search" class="input" placeholder="Tìm chuyên đề (đạo hàm, tích phân, Oxyz…)" aria-label="Tìm kiếm chuyên đề">
+            </div>
+            <select id="topics-grade" class="select" aria-label="Lọc theo khối lớp">
+              <option value="all">Tất cả khối lớp</option>
+              <option value="12">Lớp 12</option>
+              <option value="11">Lớp 11</option>
+              <option value="10">Lớp 10</option>
+            </select>
+            <select id="topics-cat" class="select" aria-label="Lọc theo phân môn">
+              <option value="all">Tất cả phân môn</option>
+              <option value="Giải tích">Giải tích</option>
+              <option value="Hình học">Hình học</option>
+              <option value="Xác suất &amp; Thống kê">Xác suất &amp; Thống kê</option>
+              <option value="Đại số">Đại số</option>
+            </select>
+          </div>
+
+          <div id="topics-host"></div>
+
+          <section class="surface-card mt-8" style="padding:22px" id="tp-leads-section">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 style="font-size:1.1rem;font-weight:800">Danh sách đăng ký quan tâm chuyên đề</h2>
+                <p class="text-muted" style="font-size:0.82rem">Khách tham quan hoặc học sinh đăng ký nhận lộ trình, tài liệu ôn thi và bộ đề chuyên đề.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="tp-open-lead-btn-2"><i data-lucide="plus"></i> Gửi đăng ký mới</button>
+            </div>
+            <div id="tp-leads-host"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <div id="mv-footer"></div>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pages/topics.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển Admin — MathViz THPT</title>
+  <meta name="description" content="Báo cáo tổng quan KPI, biểu đồ hoàn thành chuyên đề, phân bố vai trò và cấu hình hệ thống.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <div class="workspace-shell">
+    <div id="mv-sidebar"></div>
+    <div class="workspace-col">
+      <div id="mv-topbar"><h1 class="sr-only">Bảng điều khiển Admin</h1></div>
+      <main class="workspace-main" id="main-content">
+        <div id="ad-state-host" class="mb-6 hidden"></div>
+
+        <div id="ad-content">
+          <div class="grid-4 mb-6">
+            <div class="surface-card" style="padding:20px">
+              <div class="text-muted" style="font-size:0.78rem;font-weight:600">Tổng tài khoản</div>
+              <div class="tabular-nums mt-2" style="font-size:2rem;font-weight:800" id="ad-users" data-counter="0">0</div>
+              <div class="text-muted mt-1" style="font-size:0.74rem" id="ad-users-sub">0 chờ duyệt</div>
+            </div>
+            <div class="surface-card" style="padding:20px">
+              <div class="text-muted" style="font-size:0.78rem;font-weight:600">Chuyên đề hoạt động</div>
+              <div class="tabular-nums mt-2" style="font-size:2rem;font-weight:800;color:var(--primary)" id="ad-topics" data-counter="0">0</div>
+              <div class="text-muted mt-1" style="font-size:0.74rem" id="ad-lessons-sub">0 bài giảng</div>
+            </div>
+            <div class="surface-card" style="padding:20px">
+              <div class="text-muted" style="font-size:0.78rem;font-weight:600">Ngân hàng câu hỏi</div>
+              <div class="tabular-nums mt-2" style="font-size:2rem;font-weight:800;color:var(--accent)" id="ad-questions" data-counter="0">0</div>
+              <div class="text-muted mt-1" style="font-size:0.74rem" id="ad-exams-sub">0 đề thi</div>
+            </div>
+            <div class="surface-card" style="padding:20px">
+              <div class="text-muted" style="font-size:0.78rem;font-weight:600">Lượt nộp bài thi</div>
+              <div class="tabular-nums mt-2" style="font-size:2rem;font-weight:800;color:var(--success)" id="ad-attempts" data-counter="0">0</div>
+              <div class="text-muted mt-1" style="font-size:0.74rem" id="ad-logs-sub">0 nhật ký gần đây</div>
+            </div>
+          </div>
+
+          <div class="grid-2 mb-6">
+            <div class="surface-card" style="padding:20px">
+              <h2 style="font-size:1rem;font-weight:800" class="mb-3">Tỉ lệ hoàn thành theo chuyên đề (%)</h2>
+              <div class="chart-box"><canvas id="ad-comp-chart" aria-label="Biểu đồ tỉ lệ hoàn thành chuyên đề"></canvas></div>
+            </div>
+            <div class="surface-card" style="padding:20px">
+              <h2 style="font-size:1rem;font-weight:800" class="mb-3">Phân bố vai trò người dùng</h2>
+              <div class="chart-box"><canvas id="ad-role-chart" aria-label="Biểu đồ phân bố vai trò người dùng"></canvas></div>
+            </div>
+          </div>
+
+          <div class="surface-card mb-6" style="padding:22px">
+            <div class="flex items-center justify-between gap-2 flex-wrap mb-4">
+              <div>
+                <h2 style="font-size:1.02rem;font-weight:800">Cấu hình chung hệ thống</h2>
+                <p class="text-muted mt-1" style="font-size:0.78rem">Quản lý kỳ thi mục tiêu, thời lượng mặc định, chế độ bảo trì, đăng ký công khai và trợ lý AI</p>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="badge" id="cfg-maint-badge">Hoạt động bình thường</span>
+                <span class="badge badge-emerald" id="cfg-ai-badge">AI đang bật</span>
+              </div>
+            </div>
+            <form id="cfg-form" class="grid-2 gap-4" novalidate>
+              <div id="cfg-err" class="callout callout-danger hidden" style="grid-column:1 / -1"></div>
+              <div class="field">
+                <label for="cfg-title">Tên kỳ thi mục tiêu</label>
+                <input id="cfg-title" type="text" class="input" required>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="cfg-date">Ngày dự kiến thi</label>
+                  <input id="cfg-date" type="date" class="input" required>
+                </div>
+                <div class="field">
+                  <label for="cfg-duration">Thời lượng thi thử mặc định (phút)</label>
+                  <input id="cfg-duration" type="number" min="15" max="180" step="5" class="input font-mono" value="60" required>
+                </div>
+              </div>
+              <div class="field" style="grid-column:1 / -1">
+                <label for="cfg-banner">Nội dung biểu ngữ thông báo toàn hệ thống</label>
+                <input id="cfg-banner" type="text" class="input" placeholder="Ví dụ: Bảo trì định kỳ Chủ nhật 23:00…">
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" id="cfg-show-banner">
+                <label for="cfg-show-banner" style="font-size:0.86rem;cursor:pointer">Hiển thị biểu ngữ trên đầu trang công khai</label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" id="cfg-ai">
+                <label for="cfg-ai" style="font-size:0.86rem;cursor:pointer">Bật trợ lý AI mô phỏng offline (AI-1, AI-2, AI-3)</label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" id="cfg-maint">
+                <label for="cfg-maint" style="font-size:0.86rem;cursor:pointer">Bật chế độ bảo trì hệ thống (hiển thị cảnh báo cho non-admin)</label>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" id="cfg-reg">
+                <label for="cfg-reg" style="font-size:0.86rem;cursor:pointer">Cho phép đăng ký tài khoản công khai (register.html)</label>
+              </div>
+              <div style="grid-column:1 / -1" class="flex justify-end">
+                <button type="submit" class="btn btn-primary"><i data-lucide="save"></i> Lưu cấu hình</button>
+              </div>
+            </form>
+          </div>
+
+          <section class="surface-card" id="ad-logs-card" style="padding:22px" aria-labelledby="ad-logs-heading">
+            <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+              <div>
+                <h2 id="ad-logs-heading" style="font-size:1.02rem;font-weight:800">Log hoạt động gần đây</h2>
+                <p class="text-muted mt-1" style="font-size:0.78rem">Theo dõi nhật ký thao tác của Quản trị viên, Giáo viên, Học sinh và Khách</p>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="badge badge-indigo" id="ad-logs-count">0 bản ghi</span>
+                <select id="ad-logs-role" class="select" style="height:34px;width:165px;font-size:0.8rem" aria-label="Lọc nhật ký theo vai trò">
+                  <option value="all">Tất cả vai trò</option>
+                  <option value="admin">Quản trị viên</option>
+                  <option value="teacher">Giáo viên</option>
+                  <option value="student">Học sinh</option>
+                  <option value="guest">Khách</option>
+                </select>
+              </div>
+            </div>
+            <div id="ad-logs-list"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pages/admin-dashboard.js"></script>
+</body>
+</html>

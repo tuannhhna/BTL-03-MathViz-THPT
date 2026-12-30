@@ -291,6 +291,24 @@
       "featuredOnHome": false,
       "iconKey": "triangle",
       "updatedAt": "2026-12-08T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "slug": "hinh-hoc-phang-toa-do-oxy",
+      "title": "Hình học phẳng & Phương pháp tọa độ Oxy",
+      "shortTitle": "Tọa độ Oxy (Lưu trữ)",
+      "description": "Phương trình đường thẳng, đường tròn và góc - khoảng cách trong mặt phẳng Oxy (chuyên đề mẫu lưu trữ để kiểm thử khôi phục).",
+      "grade": "10",
+      "category": "Hình học",
+      "difficulty": "trung_binh",
+      "order": 8,
+      "status": "archived",
+      "totalExercises": 45,
+      "completedExercises": 0,
+      "colorToken": "sky",
+      "featuredOnHome": false,
+      "iconKey": "triangle",
+      "updatedAt": "2026-11-25T10:00:00Z"
     }
   ],
   "lessons": [
@@ -1267,6 +1285,42 @@
       "attemptCount": 0,
       "createdBy": "Giáo viên B",
       "createdAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": 7,
+      "title": "Đề thi thử THPTQG 2025 — Đề chuẩn 60 phút (3 phần)",
+      "description": "Đề thi thử chuẩn thời lượng 60 phút bao gồm đủ 3 dạng thức: Trắc nghiệm, Đúng/Sai và Trả lời ngắn.",
+      "topicId": null,
+      "mode": "mock",
+      "durationMinutes": 60,
+      "difficulty": "trung_binh",
+      "questionIds": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        20,
+        21,
+        4,
+        12,
+        16,
+        17,
+        5,
+        8,
+        15,
+        18,
+        19
+      ],
+      "status": "published",
+      "attemptCount": 54,
+      "createdBy": "Giáo viên A",
+      "createdAt": "2026-12-18T08:00:00Z"
     }
   ],
   "attempts": [
@@ -1920,10 +1974,94 @@
   "siteSettings": {
     "examTitle": "Kỳ thi Tốt nghiệp THPT Quốc Gia 2025",
     "examTargetDate": "2027-06-26",
+    "defaultExamDuration": 60,
+    "maintenanceMode": false,
+    "allowPublicRegistration": true,
     "maintenanceBanner": "Đã cập nhật ngân hàng câu hỏi chuẩn cấu trúc 3 phần mới (Trắc nghiệm, Đúng/Sai, Trả lời ngắn).",
     "showMaintenanceBanner": false,
     "aiEnabled": true,
     "weeklyNewsletterCount": 1248,
     "updatedAt": "2026-12-18T10:00:00Z"
-  }
+  },
+  "activityLogs": [
+    {
+      "id": 1,
+      "actorId": 12,
+      "actorName": "Quản trị viên A",
+      "actorRole": "admin",
+      "action": "UPDATE_SETTINGS",
+      "targetType": "siteSettings",
+      "targetId": null,
+      "detail": "Cập nhật cấu hình kỳ thi mục tiêu 2025 và bật trợ lý AI",
+      "createdAt": "2026-12-18T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "actorId": 10,
+      "actorName": "Giáo viên A",
+      "actorRole": "teacher",
+      "action": "PUBLISH_EXAM",
+      "targetType": "exam",
+      "targetId": 7,
+      "detail": "Xuất bản Đề thi thử THPTQG 2025 — Đề chuẩn 60 phút (3 phần)",
+      "createdAt": "2026-12-18T08:05:00Z"
+    },
+    {
+      "id": 3,
+      "actorId": 11,
+      "actorName": "Giáo viên B",
+      "actorRole": "teacher",
+      "action": "GRADE_ATTEMPT",
+      "targetType": "attempt",
+      "targetId": 4,
+      "detail": "Chấm phản hồi bài thi thử số 02 cho học sinh Nguyễn Văn A (8,1 điểm)",
+      "createdAt": "2026-12-18T17:00:00Z"
+    },
+    {
+      "id": 4,
+      "actorId": 1,
+      "actorName": "Nguyễn Văn A",
+      "actorRole": "student",
+      "action": "SUBMIT_EXAM",
+      "targetType": "attempt",
+      "targetId": 5,
+      "detail": "Hoàn thành Đề luyện nhanh THPTQG 2025 — Cấu trúc mới (8,8 điểm)",
+      "createdAt": "2026-12-18T16:10:00Z"
+    },
+    {
+      "id": 5,
+      "actorId": null,
+      "actorName": "Khách tham quan",
+      "actorRole": "guest",
+      "action": "REGISTER_LEAD",
+      "targetType": "lead",
+      "targetId": 1,
+      "detail": "Đăng ký quan tâm chuyên đề Ứng dụng đạo hàm & Khảo sát hàm số",
+      "createdAt": "2026-12-18T09:30:00Z"
+    }
+  ],
+  "leads": [
+    {
+      "id": 1,
+      "name": "Phạm Minh H",
+      "email": "minhh.guest@example.com",
+      "phone": "0912345678",
+      "topicId": 1,
+      "topicTitle": "Ứng dụng đạo hàm & Khảo sát hàm số",
+      "grade": "12",
+      "note": "Muốn nhận tài liệu và đề luyện chuyên đề Hàm số",
+      "createdAt": "2026-12-18T09:30:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Nguyễn Thảo N",
+      "email": "thaon.guest@example.com",
+      "phone": "0987654321",
+      "topicId": 3,
+      "topicTitle": "Hình học không gian & Tọa độ Oxyz",
+      "grade": "12",
+      "note": "Cần thêm hướng dẫn trực quan 3D phần khoảng cách Oxyz",
+      "createdAt": "2026-12-19T08:15:00Z"
+    }
+  ]
 }

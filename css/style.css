@@ -953,9 +953,13 @@ body.has-maint .public-main {
   background: var(--surface);
   display: flex;
   flex-direction: column;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  bottom: 0;
   height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   z-index: 50;
 }
 
@@ -1038,6 +1042,7 @@ body.has-maint .public-main {
 .workspace-col {
   flex: 1;
   min-width: 0;
+  margin-left: 260px;
   display: flex;
   flex-direction: column;
 }
@@ -2153,9 +2158,31 @@ body.has-maint .public-main {
 /* ---------- Exam Room Split ---------- */
 .exam-room-grid {
   display: grid;
-  grid-template-columns: 1.75fr 0.85fr;
+  grid-template-columns: minmax(0, 1fr) 360px;
   gap: 22px;
   align-items: start;
+}
+
+.exam-room-grid > * {
+  min-width: 0;
+}
+
+.exam-side-breakdown .badge {
+  font-size: 0.68rem;
+  padding: 3px 8px;
+}
+
+.exam-side-breakdown .data-table th,
+.exam-side-breakdown .data-table td {
+  padding: 8px 6px;
+  font-size: 0.76rem;
+}
+
+.exam-side-breakdown .data-table th:nth-child(2),
+.exam-side-breakdown .data-table td:nth-child(2),
+.exam-side-breakdown .data-table th:nth-child(3),
+.exam-side-breakdown .data-table td:nth-child(3) {
+  white-space: nowrap;
 }
 
 /* ---------- Formula Flashcard ---------- */

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ cá nhân — MathViz THPT</title>
+  <meta name="description" content="Xem và cập nhật thông tin tài khoản, lớp học và điểm mục tiêu trên MathViz THPT.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-mv-shared="initProfile">
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <div class="public-shell">
+    <div id="mv-header"></div>
+    <main class="public-main" id="main-content">
+      <section class="page-section">
+        <div class="container container-narrow">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Hồ sơ cá nhân</h1>
+              <p class="page-sub">Cập nhật thông tin hiển thị và mục tiêu điểm thi THPT Quốc Gia.</p>
+            </div>
+            <a href="settings.html" class="btn btn-outline btn-sm"><i data-lucide="settings"></i> Cài đặt giao diện</a>
+          </div>
+
+          <div id="pf-state-host"></div>
+
+          <div id="pf-root" class="hidden">
+            <div class="surface-card mb-6" style="padding:24px">
+              <div class="flex items-center gap-4 flex-wrap">
+                <div class="avatar-chip avatar-chip-xl" id="pf-avatar" style="overflow:hidden">NV</div>
+                <div style="min-width:0">
+                  <h2 style="font-size:1.25rem;font-weight:800" id="pf-display-name">Nguyễn Văn A</h2>
+                  <p class="text-muted" style="font-size:0.88rem" id="pf-display-email">hocsinh.a@mathviz.edu.vn</p>
+                  <div class="flex flex-wrap gap-2 mt-2">
+                    <span class="badge badge-indigo" id="pf-role-badge">Học sinh</span>
+                    <span class="badge badge-emerald" id="pf-status-badge">Hoạt động</span>
+                    <span class="badge" id="pf-date-badge">Tham gia: 01/09/2025</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card mb-6" style="padding:24px">
+              <h2 style="font-size:1.05rem;font-weight:800" class="mb-4">Thông tin hiển thị &amp; Ảnh đại diện</h2>
+              <form id="pf-form" class="flex flex-col gap-4" novalidate>
+                <div class="grid-2 gap-4">
+                  <div class="field">
+                    <label for="pf-name">Họ và tên <span class="field-req">*</span></label>
+                    <input id="pf-name" type="text" class="input" required>
+                  </div>
+                  <div class="field">
+                    <label for="pf-class">Lớp / Tổ bộ môn</label>
+                    <input id="pf-class" type="text" class="input">
+                  </div>
+                </div>
+
+                <div class="field hidden" id="pf-target-wrap">
+                  <label for="pf-target">Điểm mục tiêu (0 – 10)</label>
+                  <input id="pf-target" type="number" step="0.1" min="0" max="10" class="input tabular-nums">
+                </div>
+
+                <div class="grid-2 gap-4">
+                  <div class="field">
+                    <span style="font-size:0.84rem;font-weight:600;color:var(--text-secondary)">Màu nền Avatar chữ cái (<span id="pf-initials-preview" class="font-mono">NV</span>)</span>
+                    <div class="flex flex-wrap gap-2" id="pf-color-swatches" role="group" aria-label="Chọn màu nền Avatar">
+                      <button type="button" class="avatar-swatch" data-avatar-color="#4f46e5" style="background:#4f46e5" aria-label="Màu Indigo"></button>
+                      <button type="button" class="avatar-swatch" data-avatar-color="#7c3aed" style="background:#7c3aed" aria-label="Màu Tím"></button>
+                      <button type="button" class="avatar-swatch" data-avatar-color="#059669" style="background:#059669" aria-label="Màu Ngọc lục bảo"></button>
+                      <button type="button" class="avatar-swatch" data-avatar-color="#0ea5e9" style="background:#0ea5e9" aria-label="Màu Xanh dương"></button>
+                      <button type="button" class="avatar-swatch" data-avatar-color="#e11d48" style="background:#e11d48" aria-label="Màu Đỏ hoa hồng"></button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="pf-avatar-url">URL ảnh đại diện (tùy chọn)</label>
+                    <input id="pf-avatar-url" type="url" class="input" placeholder="https://... (để trống nếu dùng chữ cái viết tắt)">
+                  </div>
+                </div>
+
+                <div class="flex justify-end">
+                  <button type="submit" class="btn btn-primary"><i data-lucide="save"></i> Lưu thay đổi</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="surface-card" style="padding:24px">
+              <h2 style="font-size:1.05rem;font-weight:800" class="mb-4">Đổi mật khẩu</h2>
+              <div id="pf-pass-err" class="callout callout-danger hidden mb-4" role="alert"></div>
+              <form id="pf-pass-form" class="flex flex-col gap-4" novalidate>
+                <div class="field">
+                  <label for="pf-old-pass">Mật khẩu hiện tại <span class="field-req">*</span></label>
+                  <input id="pf-old-pass" type="password" class="input" autocomplete="current-password" required>
+                </div>
+                <div class="grid-2 gap-4">
+                  <div class="field">
+                    <label for="pf-new-pass">Mật khẩu mới <span class="field-req">*</span></label>
+                    <input id="pf-new-pass" type="password" class="input" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" required>
+                  </div>
+                  <div class="field">
+                    <label for="pf-confirm-pass">Xác nhận mật khẩu mới <span class="field-req">*</span></label>
+                    <input id="pf-confirm-pass" type="password" class="input" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" required>
+                  </div>
+                </div>
+                <div class="flex justify-end">
+                  <button type="submit" class="btn btn-outline"><i data-lucide="key-round"></i> Cập nhật mật khẩu</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="mv-footer"></div>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pages/shared-pages.js"></script>
+</body>
+</html>

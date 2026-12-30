@@ -1,8 +1,3 @@
-/* ============================================================================
-   MathViz THPT — Shared Pages Controllers
-   login.html, register.html, forgot-password.html, profile.html,
-   settings.html, notifications.html, 403.html, 404.html
-   ============================================================================ */
 window.MathVizShared = {
   initLogin: function () {
     document.addEventListener('DOMContentLoaded', function () {

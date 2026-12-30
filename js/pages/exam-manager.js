@@ -1,6 +1,3 @@
-/* ============================================================================
-   MathViz THPT — Exam Builder & Student Submissions Grading (exam-manager.html)
-   ============================================================================ */
 document.addEventListener('DOMContentLoaded', function () {
   var MV = window.MathViz;
   if (!MV.auth.enforcePageAccess('exam-manager.html')) return;

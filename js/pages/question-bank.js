@@ -1,6 +1,3 @@
-/* ============================================================================
-   MathViz THPT — Teacher Question Bank & AI-3 Generator (question-bank.html)
-   ============================================================================ */
 document.addEventListener('DOMContentLoaded', function () {
   var MV = window.MathViz;
   if (!MV.auth.enforcePageAccess('question-bank.html')) return;

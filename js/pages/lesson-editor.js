@@ -1,6 +1,3 @@
-/* ============================================================================
-   MathViz THPT — Teacher Lesson Editor (lesson-editor.html)
-   ============================================================================ */
 document.addEventListener('DOMContentLoaded', function () {
   var MV = window.MathViz;
   if (!MV.auth.enforcePageAccess('lesson-editor.html')) return;

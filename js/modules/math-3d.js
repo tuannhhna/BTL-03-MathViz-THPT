@@ -1,9 +1,3 @@
-/* ============================================================================
-   MathViz THPT — 3D Solid Geometry & Oxyz Lab (Three.js UMD + Drag Orbit + Pinch)
-   - Single WebGLRenderer lifecycle per widget (no recreate on slider input)
-   - Dashed hidden lines (GreaterDepth) for pyramid & prism
-   - Exact Oxyz computations + preset support + V, Sxq, Stp KaTeX formulas
-   ============================================================================ */
 (function () {
   window.MathViz = window.MathViz || {};
 

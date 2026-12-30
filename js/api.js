@@ -1,7 +1,3 @@
-/* ============================================================================
-   MathViz THPT — Dual-mode Mock API (LocalStorage default + JSON Server :3001)
-   Đồng bộ hoàn toàn với db.json & js/db-seed.js
-   ============================================================================ */
 (function () {
   window.MathViz = window.MathViz || {};
 

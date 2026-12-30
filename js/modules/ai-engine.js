@@ -1,7 +1,3 @@
-/* ============================================================================
-   MathViz THPT — Offline Rule-Based AI Engine (AI-1, AI-2, AI-3)
-   Chuẩn vòng đời BTL-03: Input -> Validation -> Processing -> Result -> Explanation -> Accept/Edit/Reject -> Save
-   ============================================================================ */
 (function () {
   window.MathViz = window.MathViz || {};
 

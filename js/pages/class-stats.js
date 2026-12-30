@@ -1,6 +1,3 @@
-/* ============================================================================
-   MathViz THPT — Class Analytics & Weak Students Alert (class-stats.html)
-   ============================================================================ */
 document.addEventListener('DOMContentLoaded', function () {
   var MV = window.MathViz;
   if (!MV.auth.enforcePageAccess('class-stats.html')) return;

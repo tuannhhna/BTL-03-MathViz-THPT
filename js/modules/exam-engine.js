@@ -1,7 +1,3 @@
-/* ============================================================================
-   MathViz THPT — THPTQG 2025 3-Part Exam Engine & Grader
-   Hỗ trợ Trắc nghiệm 4 lựa chọn, Đúng/Sai 4 ý (0,1/0,25/0,5/1,0) & Trả lời ngắn
-   ============================================================================ */
 (function () {
   window.MathViz = window.MathViz || {};
 

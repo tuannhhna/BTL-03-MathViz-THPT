@@ -1,7 +1,3 @@
-/* ============================================================================
-   MathViz THPT — Interactive 2D Function Grapher & Synced Variation Table
-   Pure Vanilla JS + SVG (bậc 2, bậc 3, trùng phương, phân thức, lượng giác, mũ, lôgarit)
-   ============================================================================ */
 (function () {
   window.MathViz = window.MathViz || {};
 

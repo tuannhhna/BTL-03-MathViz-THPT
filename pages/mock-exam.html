@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng thi thử THPTQG — MathViz THPT</title>
+  <meta name="description" content="Phòng thi thử bấm giờ theo cấu trúc 3 phần THPTQG 2025: Trắc nghiệm, Đúng/Sai và Trả lời ngắn.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-mv-exam="mock">
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <div class="public-shell">
+    <div id="mv-header"></div>
+    <main class="public-main" id="main-content">
+      <section class="page-section">
+        <div class="container">
+          <div class="page-head" id="exam-page-head">
+            <div>
+              <span class="badge badge-violet" id="exam-page-badge">Thi thử THPTQG 2025</span>
+              <h1 class="page-title" id="exam-page-title">Phòng thi thử tính điểm như thi thật</h1>
+              <p class="page-sub" id="exam-page-sub">Cấu trúc 3 phần chuẩn mới: Trắc nghiệm 4 lựa chọn, Đúng/Sai 4 ý (0,1/0,25/0,5/1,0) và Trả lời ngắn.</p>
+            </div>
+            <a href="quiz-taking.html" class="btn btn-outline shrink-0" id="exam-switch-link">Chuyển sang Luyện chuyên đề</a>
+          </div>
+          <div id="exam-page-root"></div>
+        </div>
+      </section>
+    </main>
+    <div id="mv-footer"></div>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/modules/exam-engine.js"></script>
+  <script defer src="js/pages/exam-pages.js"></script>
+</body>
+</html>

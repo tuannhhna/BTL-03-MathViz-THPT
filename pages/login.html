@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — MathViz THPT</title>
+  <meta name="description" content="Đăng nhập hệ thống MathViz THPT bằng tài khoản tượng trưng Học sinh, Giáo viên hoặc Quản trị viên.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-mv-shared="initLogin">
+  <main class="auth-page bg-coord-grid">
+    <div class="surface-card auth-card">
+      <div class="flex items-center justify-center mb-5">
+        <a href="index.html" class="brand-link">
+          <div class="brand-mark"><i data-lucide="sigma"></i></div>
+          <div>
+            <div class="brand-title" translate="no">MathViz <span class="text-primary">THPT</span></div>
+            <div class="brand-sub">Hệ thống học Toán trực quan</div>
+          </div>
+        </a>
+      </div>
+      <h1 style="font-size:1.35rem;font-weight:800;text-align:center">Đăng nhập tài khoản</h1>
+      <p class="text-muted text-center mt-1 mb-5" style="font-size:0.84rem">Sử dụng email và mật khẩu để truy cập đúng không gian vai trò của bạn.</p>
+
+      <div id="login-err" class="callout callout-danger hidden mb-4"></div>
+
+      <form id="login-form" class="flex flex-col gap-4" novalidate>
+        <div class="field">
+          <label for="login-email">Email <span class="field-req">*</span></label>
+          <input id="login-email" type="email" class="input" placeholder="hocsinh.a@mathviz.edu.vn" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <div class="flex items-center justify-between">
+            <label for="login-pass">Mật khẩu <span class="field-req">*</span></label>
+            <a href="forgot-password.html" style="font-size:0.78rem;font-weight:600;color:var(--primary)">Quên mật khẩu?</a>
+          </div>
+          <div class="pass-input-wrap">
+            <input id="login-pass" type="password" class="input" placeholder="••••••" autocomplete="current-password" required>
+            <button type="button" class="pass-toggle-btn" id="login-pass-toggle" aria-label="Hiện mật khẩu" aria-pressed="false">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-full">
+          <i data-lucide="log-in"></i> Đăng nhập
+        </button>
+      </form>
+
+      <p class="text-center text-muted mt-4" style="font-size:0.84rem">
+        Chưa có tài khoản? <a href="register.html" style="color:var(--primary);font-weight:700">Đăng ký ngay</a>
+      </p>
+
+      <div class="mt-5" style="border-top:1px solid var(--border);padding-top:14px">
+        <button type="button" class="btn btn-ghost btn-sm w-full" id="login-ref-toggle">
+          <i data-lucide="info"></i> Xem danh sách tài khoản kiểm thử tượng trưng
+        </button>
+        <div id="login-ref-box" class="hidden mt-3 flex flex-col gap-2">
+          <div class="text-muted" style="font-size:0.72rem;font-weight:700;text-transform:uppercase">Tài khoản hoạt động (Điền nhanh 3 vai trò)</div>
+          <button type="button" class="btn btn-outline btn-sm justify-between" data-fill-acc data-email="hocsinh.a@mathviz.edu.vn" data-pass="123456">
+            <span><strong>Nguyễn Văn A</strong> (Học sinh)</span><span class="font-mono text-muted" style="font-size:0.74rem">123456</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm justify-between" data-fill-acc data-email="giaovien.a@mathviz.edu.vn" data-pass="123456">
+            <span><strong>Giáo viên A</strong> (Giáo viên)</span><span class="font-mono text-muted" style="font-size:0.74rem">123456</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm justify-between" data-fill-acc data-email="admin@mathviz.edu.vn" data-pass="123456">
+            <span><strong>Quản trị viên A</strong> (Admin)</span><span class="font-mono text-muted" style="font-size:0.74rem">123456</span>
+          </button>
+
+          <div class="text-muted mt-2" style="font-size:0.72rem;font-weight:700;text-transform:uppercase">Kiểm thử tài khoản bị chặn</div>
+          <div class="grid-3" style="gap:6px">
+            <button type="button" class="btn btn-outline btn-sm" data-test-blocked data-email="hocsinh.k@mathviz.edu.vn" data-pass="123456" title="Tài khoản chờ duyệt">Chờ duyệt</button>
+            <button type="button" class="btn btn-outline btn-sm" data-test-blocked data-email="hocsinh.l@mathviz.edu.vn" data-pass="123456" title="Tài khoản bị vô hiệu hóa">Vô hiệu hóa</button>
+            <button type="button" class="btn btn-outline btn-sm" data-test-blocked data-email="hocsinh.m@mathviz.edu.vn" data-pass="123456" title="Tài khoản bị từ chối">Bị từ chối</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pages/shared-pages.js"></script>
+</body>
+</html>

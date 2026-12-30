@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thống kê lớp — MathViz THPT</title>
+  <meta name="description" content="Phân tích phổ điểm thi thử, độ khó từng dạng bài, cảnh báo học sinh cần kèm cặp và xuất báo cáo CSV.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <div class="workspace-shell">
+    <div id="mv-sidebar"></div>
+    <div class="workspace-col">
+      <div id="mv-topbar"><h1 class="sr-only">Thống kê lớp</h1></div>
+      <main class="workspace-main" id="main-content">
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div class="flex flex-wrap gap-2" id="cs-badges"></div>
+          <button type="button" class="btn btn-outline btn-sm" id="cs-export-btn">
+            <i data-lucide="download"></i> Xuất CSV
+          </button>
+        </div>
+
+        <div id="cs-state-host"></div>
+
+        <div id="cs-analytics">
+          <div class="grid-2 mb-6">
+            <div class="surface-card" style="padding:20px">
+              <h2 style="font-size:1rem;font-weight:800" class="mb-3">Phổ điểm lớp học</h2>
+              <div class="chart-box"><canvas id="cs-hist" aria-label="Biểu đồ phổ điểm lớp học"></canvas></div>
+            </div>
+            <div class="surface-card" style="padding:20px">
+              <h2 style="font-size:1rem;font-weight:800" class="mb-3">Tỉ lệ đúng theo dạng bài</h2>
+              <div class="chart-box"><canvas id="cs-dang" aria-label="Biểu đồ tỉ lệ đúng theo dạng bài"></canvas></div>
+            </div>
+          </div>
+
+          <div class="surface-card mb-6" style="padding:20px">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <h2 style="font-size:1rem;font-weight:800">Tỉ lệ đúng theo độ khó (Nhận biết / Thông hiểu / Vận dụng cao)</h2>
+              <div class="flex flex-wrap gap-2" id="cs-diff-summary"></div>
+            </div>
+            <div class="chart-box" style="height:220px"><canvas id="cs-diff" aria-label="Biểu đồ tỉ lệ đúng theo độ khó"></canvas></div>
+          </div>
+
+          <div class="surface-card" style="padding:20px">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <h2 style="font-size:1rem;font-weight:800">Danh sách học sinh &amp; cảnh báo cần hỗ trợ</h2>
+              <span class="text-muted" id="cs-table-count" style="font-size:0.78rem">0 học sinh</span>
+            </div>
+
+            <div class="filter-bar filter-bar-4" style="padding:0;margin-bottom:16px">
+              <div class="input-icon-wrap">
+                <i data-lucide="search"></i>
+                <input type="search" id="cs-search" class="input" placeholder="Tìm tên học sinh…" aria-label="Tìm học sinh">
+              </div>
+              <select id="cs-class" class="select" aria-label="Lọc theo lớp">
+                <option value="all">Tất cả lớp</option>
+              </select>
+              <select id="cs-exam" class="select" aria-label="Lọc theo đề thi">
+                <option value="all">Tất cả đề thi</option>
+              </select>
+              <select id="cs-weak-only" class="select" aria-label="Lọc cảnh báo điểm yếu">
+                <option value="all">Tất cả học sinh</option>
+                <option value="weak">Chỉ HS cần hỗ trợ (&lt; 6,0)</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Học sinh</th>
+                    <th>Lớp</th>
+                    <th>Số bài nộp</th>
+                    <th>Điểm TB</th>
+                    <th>Cao nhất</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="cs-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pages/class-stats.js"></script>
+</body>
+</html>

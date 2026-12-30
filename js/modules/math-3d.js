@@ -170,10 +170,10 @@
       var solidMat = new THREE.MeshStandardMaterial({
         color: primaryHex,
         transparent: true,
-        opacity: state.wireframe ? 0.14 : 0.56,
+        opacity: state.wireframe ? 0.14 : 0.42,
         wireframe: state.wireframe,
         roughness: 0.35,
-        depthWrite: !state.wireframe,
+        depthWrite: false,
         polygonOffset: true,
         polygonOffsetFactor: 1,
         polygonOffsetUnits: 1,
@@ -181,10 +181,27 @@
       var sliceMat = new THREE.MeshBasicMaterial({
         color: 0x10b981,
         transparent: true,
-        opacity: 0.52,
+        opacity: 0.68,
         side: THREE.DoubleSide,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
       });
+      var sliceBorderColor = isDark ? 0x34d399 : 0x059669;
       var sliceY = -state.height / 2 + state.sliceRatio * state.height;
+
+      function addSliceOutline(geo, posY, rotX, rotY) {
+        var border = new THREE.LineSegments(
+          new THREE.EdgesGeometry(geo),
+          new THREE.LineBasicMaterial({ color: sliceBorderColor, depthTest: false })
+        );
+        border.position.y = posY;
+        if (rotX) border.rotation.x = rotX;
+        if (rotY) border.rotation.y = rotY;
+        border.renderOrder = 3;
+        group.add(border);
+      }
 
       function addLine(pts, colorHex) {
         var geo = new THREE.BufferGeometry().setFromPoints(pts.map(function (pt) {
@@ -231,6 +248,7 @@
 
         var pyr = new THREE.Mesh(new THREE.ConeGeometry(state.baseSize / Math.SQRT2, state.height, 4), solidMat);
         pyr.rotation.y = Math.PI / 4;
+        pyr.renderOrder = 1;
         group.add(pyr);
 
         addOccludedEdges([
@@ -239,10 +257,13 @@
         ]);
 
         var pSize = Math.max(0.1, state.baseSize * (1 - state.sliceRatio));
-        var slice = new THREE.Mesh(new THREE.PlaneGeometry(pSize, pSize), sliceMat);
+        var sliceGeo = new THREE.PlaneGeometry(pSize, pSize);
+        var slice = new THREE.Mesh(sliceGeo, sliceMat);
         slice.position.y = sliceY;
         slice.rotation.set(-Math.PI / 2, 0, 0);
+        slice.renderOrder = 2;
         group.add(slice);
+        addSliceOutline(sliceGeo, sliceY, -Math.PI / 2, 0);
         addLine([[0, yB, 0], [0, yT, 0]], 0xf59e0b);
       } else if (state.kind === 'prism') {
         var R = state.baseSize / Math.sqrt(3);
@@ -257,6 +278,7 @@
 
         var pr = new THREE.Mesh(new THREE.CylinderGeometry(R, R, state.height, 3), solidMat);
         pr.rotation.y = Math.PI;
+        pr.renderOrder = 1;
         group.add(pr);
 
         addOccludedEdges([
@@ -265,34 +287,52 @@
           [bot[0], top[0]], [bot[1], top[1]], [bot[2], top[2]],
         ]);
 
-        var pSlice = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.04, 3), sliceMat);
+        var pSliceGeo = new THREE.CylinderGeometry(R, R, 0.04, 3);
+        var pSlice = new THREE.Mesh(pSliceGeo, sliceMat);
         pSlice.rotation.y = Math.PI;
         pSlice.position.y = sliceY;
+        pSlice.renderOrder = 2;
         group.add(pSlice);
+        addSliceOutline(pSliceGeo, sliceY, 0, Math.PI);
       } else if (state.kind === 'cone') {
-        group.add(new THREE.Mesh(new THREE.ConeGeometry(state.radius, state.height, 40), solidMat));
+        var coneMesh = new THREE.Mesh(new THREE.ConeGeometry(state.radius, state.height, 40), solidMat);
+        coneMesh.renderOrder = 1;
+        group.add(coneMesh);
         var cr = Math.max(0.06, state.radius * (1 - state.sliceRatio));
-        var cSlice = new THREE.Mesh(new THREE.CircleGeometry(cr, 40), sliceMat);
+        var cSliceGeo = new THREE.CircleGeometry(cr, 40);
+        var cSlice = new THREE.Mesh(cSliceGeo, sliceMat);
         cSlice.position.y = sliceY;
         cSlice.rotation.x = -Math.PI / 2;
+        cSlice.renderOrder = 2;
         group.add(cSlice);
+        addSliceOutline(cSliceGeo, sliceY, -Math.PI / 2, 0);
         addLine([[0, -state.height / 2, 0], [0, state.height / 2, 0]], 0xf59e0b);
         addLine([[0, -state.height / 2, 0], [state.radius, -state.height / 2, 0]], 0x10b981);
       } else if (state.kind === 'cylinder') {
-        group.add(new THREE.Mesh(new THREE.CylinderGeometry(state.radius, state.radius, state.height, 40), solidMat));
-        var cySlice = new THREE.Mesh(new THREE.CircleGeometry(state.radius, 40), sliceMat);
+        var cylMesh = new THREE.Mesh(new THREE.CylinderGeometry(state.radius, state.radius, state.height, 40), solidMat);
+        cylMesh.renderOrder = 1;
+        group.add(cylMesh);
+        var cySliceGeo = new THREE.CircleGeometry(state.radius, 40);
+        var cySlice = new THREE.Mesh(cySliceGeo, sliceMat);
         cySlice.position.y = sliceY;
         cySlice.rotation.x = -Math.PI / 2;
+        cySlice.renderOrder = 2;
         group.add(cySlice);
+        addSliceOutline(cySliceGeo, sliceY, -Math.PI / 2, 0);
         addLine([[0, -state.height / 2, 0], [0, state.height / 2, 0]], 0xf59e0b);
       } else if (state.kind === 'sphere') {
-        group.add(new THREE.Mesh(new THREE.SphereGeometry(state.radius, 36, 24), solidMat));
+        var sphMesh = new THREE.Mesh(new THREE.SphereGeometry(state.radius, 36, 24), solidMat);
+        sphMesh.renderOrder = 1;
+        group.add(sphMesh);
         var dy = (state.sliceRatio - 0.5) * 2 * state.radius;
         var sr = Math.sqrt(Math.max(0.05, state.radius * state.radius - dy * dy));
-        var sSlice = new THREE.Mesh(new THREE.CircleGeometry(sr, 40), sliceMat);
+        var sSliceGeo = new THREE.CircleGeometry(sr, 40);
+        var sSlice = new THREE.Mesh(sSliceGeo, sliceMat);
         sSlice.position.y = dy;
         sSlice.rotation.x = -Math.PI / 2;
+        sSlice.renderOrder = 2;
         group.add(sSlice);
+        addSliceOutline(sSliceGeo, dy, -Math.PI / 2, 0);
         addLine([[0, 0, 0], [state.radius, 0, 0]], 0xf59e0b);
       } else {
         /* Oxyz System honoring preset vecU, vecV, planeNormal, planeD */

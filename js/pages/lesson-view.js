@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var selectedLesson = null;
   var completedIds = [];
   var labMounted = false;
+  var showAllLessons = false;
 
   function getNotesKey() {
     return 'mathviz_ai1_notes_' + (user ? user.id : 'guest');
@@ -343,9 +344,24 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  function hasLesson2D(lesson) {
+    return !!(lesson && lesson.hasGraph && lesson.graphPreset);
+  }
+
+  function hasLesson3D(lesson) {
+    return !!(lesson && lesson.has3D && lesson.solidPreset);
+  }
+
+  function hasLessonVisual(lesson) {
+    return hasLesson2D(lesson) || hasLesson3D(lesson);
+  }
+
   function updateSidebarTicks() {
     var topicParam = ui.getQueryParam('topic') ? Number(ui.getQueryParam('topic')) : null;
-    var visible = topicParam ? lessons.filter(function (l) { return l.topicId === topicParam; }) : lessons;
+    var topicFiltered = topicParam ? lessons.filter(function (l) { return l.topicId === topicParam; }) : lessons;
+    var visible = (topicParam && !showAllLessons) ? topicFiltered : lessons;
+    var titleEl = root.querySelector('#lv-sidebar-title');
+    if (titleEl) titleEl.textContent = 'Danh mục bài giảng (' + visible.length + ')';
     var sidebarEl = root.querySelector('#lv-sidebar-links');
     if (!sidebarEl) return;
     sidebarEl.innerHTML = visible.map(function (l) {
@@ -355,10 +371,33 @@ document.addEventListener('DOMContentLoaded', function () {
         (done ? '<i data-lucide="check-circle-2" style="width:15px;height:15px;color:var(--success);flex-shrink:0"></i>' : '') +
       '</a>';
     }).join('');
+    var toggleBtn = root.querySelector('#lv-toggle-all-btn');
+    if (toggleBtn) {
+      toggleBtn.textContent = showAllLessons
+        ? 'Thu gọn theo chuyên đề ↑'
+        : 'Xem tất cả bài giảng (' + lessons.length + ') ↓';
+      toggleBtn.setAttribute('aria-expanded', showAllLessons ? 'true' : 'false');
+    }
     ui.refreshIcons();
   }
 
+  function mountLabPanels() {
+    if (!selectedLesson || !hasLessonVisual(selectedLesson)) return;
+    labMounted = true;
+    var host2d = root.querySelector('#lv-lab-2d');
+    var host3d = root.querySelector('#lv-lab-3d');
+    if (hasLesson2D(selectedLesson) && host2d) {
+      MV.graph2d.mount(host2d, selectedLesson.graphPreset);
+    }
+    if (hasLesson3D(selectedLesson) && host3d) {
+      MV.lab3d.mount(host3d, selectedLesson.solidPreset);
+    }
+  }
+
   function switchTab(nextTab) {
+    if (nextTab === 'lab' && !hasLessonVisual(selectedLesson)) {
+      nextTab = 'theory';
+    }
     activeTab = nextTab;
     root.querySelectorAll('[data-lv-tab]').forEach(function (b) {
       b.classList.toggle('active', b.dataset.lvTab === activeTab);
@@ -369,11 +408,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (panel) panel.classList.toggle('hidden', t !== activeTab);
     });
 
-    if (activeTab === 'lab' && selectedLesson) {
+    if (activeTab === 'lab' && selectedLesson && hasLessonVisual(selectedLesson)) {
       if (!labMounted) {
-        labMounted = true;
-        MV.graph2d.mount(root.querySelector('#lv-lab-2d'), selectedLesson.graphPreset);
-        MV.lab3d.mount(root.querySelector('#lv-lab-3d'), selectedLesson.solidPreset);
+        mountLabPanels();
       } else {
         window.dispatchEvent(new Event('resize'));
       }
@@ -386,7 +423,9 @@ document.addEventListener('DOMContentLoaded', function () {
     updateHeader();
 
     var topicParam = ui.getQueryParam('topic') ? Number(ui.getQueryParam('topic')) : null;
-    var visible = topicParam ? lessons.filter(function (l) { return l.topicId === topicParam; }) : lessons;
+    var topicFiltered = topicParam ? lessons.filter(function (l) { return l.topicId === topicParam; }) : lessons;
+    var visible = (topicParam && !showAllLessons) ? topicFiltered : lessons;
+    var canToggleAll = !!(topicParam && lessons.length > topicFiltered.length);
 
     if (!selectedLesson) {
       root.innerHTML = ui.renderEmptyState('Chưa có bài giảng khả dụng', 'Hãy chọn chuyên đề khác hoặc chờ giáo viên xuất bản.',
@@ -395,7 +434,21 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
+    var has2D = hasLesson2D(selectedLesson);
+    var has3D = hasLesson3D(selectedLesson);
+    var hasVisual = has2D || has3D;
+    if (!hasVisual && activeTab === 'lab') {
+      activeTab = 'theory';
+    }
+
     labMounted = false;
+
+    var tabs = [['theory', 'Lý thuyết & KaTeX', 'book-open']];
+    if (hasVisual) {
+      tabs.push(['lab', has3D ? 'Phòng thí nghiệm 3D' : 'Đồ thị & BBT động', has3D ? 'box' : 'line-chart']);
+    }
+    tabs.push(['types', 'Dạng bài & Mẹo bẫy', 'layers']);
+    tabs.push(['ai', 'Trợ lý AI-1', 'sparkles']);
 
     var typesHtml = (!selectedLesson.problemTypes || selectedLesson.problemTypes.length === 0)
       ? ui.renderEmptyState('Chưa có sơ đồ dạng bài', 'Giáo viên đang cập nhật mẹo giải nhanh cho bài giảng này.')
@@ -415,14 +468,18 @@ document.addEventListener('DOMContentLoaded', function () {
     root.innerHTML =
       '<div class="lesson-layout">' +
         '<aside class="surface-card" style="padding:12px">' +
-          '<div style="padding:4px 10px 8px;font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)">Danh mục bài giảng (' + visible.length + ')</div>' +
+          '<div id="lv-sidebar-title" style="padding:4px 10px 8px;font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted)">Danh mục bài giảng (' + visible.length + ')</div>' +
           '<div class="flex-col gap-1" id="lv-sidebar-links"></div>' +
-          (topicParam ? '<a href="lesson-view.html" class="text-primary mt-3" style="display:block;padding:0 10px;font-size:0.76rem;font-weight:700">Xem tất cả bài giảng →</a>' : '') +
+          (canToggleAll
+            ? '<button type="button" id="lv-toggle-all-btn" class="text-primary mt-3" aria-expanded="' + (showAllLessons ? 'true' : 'false') + '" style="display:block;width:100%;padding:6px 10px;background:transparent;border:0;text-align:left;cursor:pointer;font-size:0.76rem;font-weight:700">' +
+                (showAllLessons ? 'Thu gọn theo chuyên đề ↑' : 'Xem tất cả bài giảng (' + lessons.length + ') ↓') +
+              '</button>'
+            : '') +
         '</aside>' +
 
         '<div>' +
           '<div class="tabs-row">' +
-            [['theory', 'Lý thuyết & KaTeX', 'book-open'], ['lab', selectedLesson.has3D ? 'Phòng thí nghiệm 3D' : 'Đồ thị & BBT động', selectedLesson.has3D ? 'box' : 'line-chart'], ['types', 'Dạng bài & Mẹo bẫy', 'layers'], ['ai', 'Trợ lý AI-1', 'sparkles']].map(function (t) {
+            tabs.map(function (t) {
               return '<button type="button" class="tab-btn ' + (activeTab === t[0] ? 'active' : '') + '" data-lv-tab="' + t[0] + '"><i data-lucide="' + t[2] + '"></i> ' + t[1] + '</button>';
             }).join('') +
           '</div>' +
@@ -441,13 +498,14 @@ document.addEventListener('DOMContentLoaded', function () {
                   }).join('') +
                 '</div>' +
               '</div>' +
-              '<div id="lv-inline-lab"></div>' +
             '</div>' +
 
-            '<div id="lv-panel-lab" class="' + (activeTab === 'lab' ? '' : 'hidden') + '">' +
-              '<div id="lv-lab-2d" class="mb-5"></div>' +
-              '<div id="lv-lab-3d"></div>' +
-            '</div>' +
+            (hasVisual
+              ? '<div id="lv-panel-lab" class="' + (activeTab === 'lab' ? '' : 'hidden') + '">' +
+                  '<div id="lv-lab-2d" class="' + (has2D ? (has3D ? 'mb-5' : '') : 'hidden') + '"></div>' +
+                  '<div id="lv-lab-3d" class="' + (has3D ? '' : 'hidden') + '"></div>' +
+                '</div>'
+              : '') +
 
             '<div id="lv-panel-types" class="' + (activeTab === 'types' ? '' : 'hidden') + '">' + typesHtml + '</div>' +
             '<div id="lv-panel-ai" class="' + (activeTab === 'ai' ? '' : 'hidden') + '"></div>' +
@@ -457,11 +515,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     updateSidebarTicks();
 
-    /* Mount inline lab only if theory panel is visible (avoid 0x0 hidden WebGL) */
-    var inlineHost = root.querySelector('#lv-inline-lab');
-    if (inlineHost) {
-      if (selectedLesson.has3D) MV.lab3d.mount(inlineHost, selectedLesson.solidPreset);
-      else MV.graph2d.mount(inlineHost, selectedLesson.graphPreset);
+    var toggleAllBtn = root.querySelector('#lv-toggle-all-btn');
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', function () {
+        showAllLessons = !showAllLessons;
+        updateSidebarTicks();
+      });
     }
 
     renderAISolver(root.querySelector('#lv-panel-ai'));
@@ -472,10 +531,8 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
-    if (activeTab === 'lab') {
-      labMounted = true;
-      MV.graph2d.mount(root.querySelector('#lv-lab-2d'), selectedLesson.graphPreset);
-      MV.lab3d.mount(root.querySelector('#lv-lab-3d'), selectedLesson.solidPreset);
+    if (activeTab === 'lab' && hasVisual) {
+      mountLabPanels();
     }
 
     ui.refreshIcons();

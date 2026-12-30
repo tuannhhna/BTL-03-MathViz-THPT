@@ -409,6 +409,59 @@ window.MathVizShared = {
       nameInp.addEventListener('input', renderAvatarPreview);
       avatarUrlInp.addEventListener('input', renderAvatarPreview);
 
+      var avatarFileInp = document.getElementById('pf-avatar-file');
+      var avatarClearBtn = document.getElementById('pf-avatar-clear');
+      if (avatarFileInp) {
+        avatarFileInp.addEventListener('change', function () {
+          var file = avatarFileInp.files && avatarFileInp.files[0];
+          if (!file) return;
+          if (!file.type || file.type.indexOf('image/') !== 0) {
+            ui.toast('Vui lòng chọn đúng tệp hình ảnh (PNG, JPG, WebP…).', 'error');
+            avatarFileInp.value = '';
+            return;
+          }
+          if (file.size > 5 * 1024 * 1024) {
+            ui.toast('Ảnh quá lớn (tối đa 5MB). Vui lòng chọn ảnh nhẹ hơn.', 'error');
+            avatarFileInp.value = '';
+            return;
+          }
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var maxDim = 256;
+              var w = img.width;
+              var h = img.height;
+              if (w > maxDim || h > maxDim) {
+                var ratio = Math.min(maxDim / w, maxDim / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              var canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              avatarUrlInp.value = canvas.toDataURL('image/jpeg', 0.85);
+              renderAvatarPreview();
+              ui.toast('Đã nạp ảnh đại diện. Nhấn "Lưu thay đổi" để áp dụng.', 'info');
+            };
+            img.onerror = function () {
+              ui.toast('Không thể đọc hình ảnh này. Vui lòng thử ảnh khác.', 'error');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      if (avatarClearBtn) {
+        avatarClearBtn.addEventListener('click', function () {
+          avatarUrlInp.value = '';
+          if (avatarFileInp) avatarFileInp.value = '';
+          renderAvatarPreview();
+        });
+      }
+
       document.getElementById('pf-form').addEventListener('submit', async function (e) {
         e.preventDefault();
         if (!loadedUser) return;
@@ -437,6 +490,7 @@ window.MathVizShared = {
           }
           var updated = await MV.api.updateUser(loadedUser.id, patch);
           populateUser(updated);
+          document.dispatchEvent(new CustomEvent('mathviz:profilechange', { detail: updated }));
           if (MV.api && typeof MV.api.logActivity === 'function') {
             MV.api.logActivity({
               actorId: updated.id,

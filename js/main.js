@@ -20,6 +20,35 @@
       .replace(/'/g, '&#39;');
   }
 
+  function renderAvatarChipHtml(u, extraClass) {
+    var cls = 'avatar-chip' + (extraClass ? ' ' + extraClass : '');
+    if (!u) return '<span class="' + cls + '">MV</span>';
+    var url = (u.avatarUrl || '').trim();
+    if (url && /^(https?:\/\/|data:image\/)/i.test(url)) {
+      return '<span class="' + cls + '" data-mv-user-avatar style="overflow:hidden;background:var(--surface-muted)"><img src="' + escapeHtml(url) + '" alt="' + escapeHtml(u.name || 'Avatar') + '" style="width:100%;height:100%;object-fit:cover;display:block"></span>';
+    }
+    var bg = u.avatarColor ? ' style="background:' + escapeHtml(u.avatarColor) + '"' : '';
+    return '<span class="' + cls + '" data-mv-user-avatar' + bg + '>' + escapeHtml(u.avatarInitials || 'MV') + '</span>';
+  }
+
+  function refreshHeaderAvatar(u) {
+    var cur = u || (window.MathViz.auth && window.MathViz.auth.getCurrentUser ? window.MathViz.auth.getCurrentUser() : null);
+    if (!cur) return;
+    document.querySelectorAll('[data-mv-user-avatar]').forEach(function (el) {
+      var extra = el.classList.contains('avatar-chip-lg') ? 'avatar-chip-lg' : '';
+      var tmp = document.createElement('div');
+      tmp.innerHTML = renderAvatarChipHtml(cur, extra);
+      if (tmp.firstChild) el.replaceWith(tmp.firstChild);
+    });
+    document.querySelectorAll('.user-name-label').forEach(function (el) {
+      el.textContent = cur.name;
+    });
+  }
+
+  document.addEventListener('mathviz:profilechange', function (e) {
+    refreshHeaderAvatar(e && e.detail ? e.detail : null);
+  });
+
   function formatNumberVN(val, digits) {
     return new Intl.NumberFormat('vi-VN', {
       minimumFractionDigits: digits || 0,
@@ -544,7 +573,7 @@
                   '</a>' +
                   '<div class="user-dropdown-wrap">' +
                     '<button type="button" class="user-menu-btn" id="mv-user-menu-btn" aria-expanded="false">' +
-                      '<span class="avatar-chip">' + escapeHtml(user.avatarInitials) + '</span>' +
+                      renderAvatarChipHtml(user) +
                       '<span class="user-name-label truncate" style="max-width:115px">' + escapeHtml(user.name) + '</span>' +
                     '</button>' +
                     '<div class="user-dropdown hidden" id="mv-user-dropdown" role="menu">' +
@@ -791,7 +820,7 @@
             (user
               ? '<div class="sidebar-user-box">' +
                   '<div class="flex items-center gap-2" style="min-width:0">' +
-                    '<span class="avatar-chip avatar-chip-lg">' + escapeHtml(user.avatarInitials) + '</span>' +
+                    renderAvatarChipHtml(user, 'avatar-chip-lg') +
                     '<div style="min-width:0">' +
                       '<div class="truncate" style="font-size:0.78rem;font-weight:700">' + escapeHtml(user.name) + '</div>' +
                       '<div class="text-muted truncate" style="font-size:0.68rem">' + getRoleLabel(user.role) + '</div>' +

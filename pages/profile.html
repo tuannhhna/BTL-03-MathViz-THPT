@@ -88,8 +88,13 @@
                     </div>
                   </div>
                   <div class="field">
-                    <label for="pf-avatar-url">URL ảnh đại diện (tùy chọn)</label>
+                    <label for="pf-avatar-url">URL ảnh đại diện hoặc tải ảnh từ máy</label>
                     <input id="pf-avatar-url" type="url" class="input" placeholder="https://... (để trống nếu dùng chữ cái viết tắt)">
+                    <div class="flex flex-wrap items-center gap-2 mt-2">
+                      <label for="pf-avatar-file" class="btn btn-outline btn-sm" style="cursor:pointer;margin:0"><i data-lucide="upload"></i> Tải ảnh từ máy</label>
+                      <input id="pf-avatar-file" type="file" accept="image/*" class="sr-only">
+                      <button type="button" class="btn btn-ghost btn-sm" id="pf-avatar-clear"><i data-lucide="rotate-ccw"></i> Dùng chữ cái</button>
+                    </div>
                   </div>
                 </div>
 

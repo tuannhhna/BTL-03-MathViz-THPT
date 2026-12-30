@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản — MathViz THPT</title>
+  <meta name="description" content="Đăng ký tài khoản Học sinh hoặc Giáo viên trên hệ thống MathViz THPT.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-mv-shared="initRegister">
+  <main class="auth-page bg-coord-grid">
+    <div class="surface-card auth-card wide">
+      <div class="flex items-center justify-center mb-5">
+        <a href="index.html" class="brand-link">
+          <div class="brand-mark"><i data-lucide="sigma"></i></div>
+          <div>
+            <div class="brand-title" translate="no">MathViz <span class="text-primary">THPT</span></div>
+            <div class="brand-sub">Hệ thống học Toán trực quan</div>
+          </div>
+        </a>
+      </div>
+      <h1 style="font-size:1.35rem;font-weight:800;text-align:center">Tạo tài khoản mới</h1>
+      <p class="text-muted text-center mt-1 mb-5" style="font-size:0.84rem">Tài khoản Giáo viên mới sẽ ở trạng thái chờ Quản trị viên phê duyệt.</p>
+
+      <div id="reg-disabled-notice" class="callout callout-warning hidden mb-4" role="status">
+        <i data-lucide="lock"></i>
+        <span>Đăng ký tài khoản công khai hiện đang tạm khóa bởi Quản trị viên. Vui lòng liên hệ Quản trị viên để được cấp tài khoản.</span>
+      </div>
+      <div id="reg-err" class="callout callout-danger hidden mb-4" role="alert"></div>
+
+      <form id="reg-form" class="flex flex-col gap-3" novalidate>
+        <div class="field">
+          <label for="reg-name">Họ và tên <span class="field-req">*</span></label>
+          <input id="reg-name" type="text" class="input" placeholder="Ví dụ: Nguyễn Văn G" required>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email <span class="field-req">*</span></label>
+          <input id="reg-email" type="email" class="input" placeholder="ten.ban@mathviz.edu.vn" required>
+        </div>
+        <div class="grid-2 gap-3">
+          <div class="field">
+            <label for="reg-role">Vai trò</label>
+            <select id="reg-role" class="select">
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên (cần duyệt)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reg-class">Lớp / Tổ bộ môn</label>
+            <input id="reg-class" type="text" class="input" placeholder="12A1">
+          </div>
+        </div>
+        <div class="grid-2 gap-3">
+          <div class="field">
+            <label for="reg-pass">Mật khẩu <span class="field-req">*</span></label>
+            <input id="reg-pass" type="password" class="input" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" required>
+          </div>
+          <div class="field">
+            <label for="reg-pass-confirm">Xác nhận mật khẩu <span class="field-req">*</span></label>
+            <input id="reg-pass-confirm" type="password" class="input" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+          </div>
+        </div>
+        <button type="submit" id="reg-submit-btn" class="btn btn-primary btn-lg w-full mt-2">
+          <i data-lucide="user-plus"></i> Đăng ký
+        </button>
+      </form>
+
+      <p class="text-center text-muted mt-4" style="font-size:0.84rem">
+        Đã có tài khoản? <a href="login.html" style="color:var(--primary);font-weight:700">Đăng nhập</a>
+      </p>
+    </div>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pages/shared-pages.js"></script>
+</body>
+</html>

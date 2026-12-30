@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt hệ thống — MathViz THPT</title>
+  <meta name="description" content="Tùy chỉnh giao diện Sáng/Tối, chế độ giảm chuyển động, tỉ lệ công thức KaTeX và nguồn dữ liệu API.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M9 9h14l-7 7 7 7H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mathviz_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-mv-shared="initSettings">
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <div class="public-shell">
+    <div id="mv-header"></div>
+    <main class="public-main" id="main-content">
+      <section class="page-section">
+        <div class="container container-narrow">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Cài đặt &amp; Tùy chọn</h1>
+              <p class="page-sub">Cá nhân hóa trải nghiệm hiển thị công thức toán học và hiệu ứng chuyển động.</p>
+            </div>
+          </div>
+
+          <div class="surface-card flex flex-col gap-6" style="padding:24px">
+            <div>
+              <h2 style="font-size:0.98rem;font-weight:800" class="mb-2">Chế độ giao diện (Light / Dark)</h2>
+              <div class="flex gap-2">
+                <button type="button" class="btn btn-outline btn-sm" id="st-light"><i data-lucide="sun"></i> Sáng (Mặc định)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="st-dark"><i data-lucide="moon"></i> Tối (#0B0F19)</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="st-katex">Tỉ lệ kích thước công thức KaTeX</label>
+                <select id="st-katex" class="select">
+                  <option value="sm">Gọn (94%)</option>
+                  <option value="md">Tiêu chuẩn (100%)</option>
+                  <option value="lg">Lớn (114%)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="st-font">Cỡ chữ toàn trang</label>
+                <select id="st-font" class="select">
+                  <option value="sm">Nhỏ (94%)</option>
+                  <option value="md">Mặc định (100%)</option>
+                  <option value="lg">Lớn (108%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="st-reduced">
+              <label for="st-reduced" style="font-size:0.9rem;cursor:pointer">
+                Giảm hiệu ứng chuyển động (tôn trọng <code>prefers-reduced-motion</code>)
+              </label>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="st-notif">
+              <label for="st-notif" style="font-size:0.9rem;cursor:pointer">
+                Bật thông báo &amp; chấm đỏ chưa đọc trên thanh điều hướng
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="st-api">Nguồn dữ liệu (Data Mode)</label>
+              <select id="st-api" class="select">
+                <option value="localStorage">LocalStorage (chạy offline / file://)</option>
+                <option value="jsonServer">JSON Server (http://localhost:3001)</option>
+              </select>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:16px" class="flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem">Khôi phục dữ liệu mẫu ban đầu</div>
+                <div class="text-muted" style="font-size:0.8rem">Đặt lại LocalStorage về nguyên trạng <code>db.json</code>.</div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" id="st-reset"><i data-lucide="rotate-ccw"></i> Đặt lại db.json</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="mv-footer"></div>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="js/db-seed.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pages/shared-pages.js"></script>
+</body>
+</html>
